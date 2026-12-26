@@ -182,7 +182,11 @@ class ProcessLab(unittest.TestCase):
 
     def test_04b_crash_after_vote_send(self):
         self.nodes({"P2": "after_vote_send"})
-        self.start()
+        result = self.start()
+        self.assertEqual(result["votes"]["P2"], "VOTE_COMMIT")
+        self.assertEqual(self.processes["P2"].wait(timeout=5), 70)
+        self.assertFalse(result["acks"]["P2"])
+        self.assertFalse(self.event("P2", "T1", "GLOBAL_COMMIT"))
         self.wait_event("P2", "T1", "VOTE_COMMIT")
         self.restart("P2")
         self.replay()

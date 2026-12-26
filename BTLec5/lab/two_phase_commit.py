@@ -221,9 +221,19 @@ class Participant:
                         sock.sendall(b'{"vote":')
                     elif self.hook == "drop_vote":
                         time.sleep(TIMEOUT * 2)
+                    elif self.hook == "after_vote_send":
+                        # A hard exit can reset TCP before the coordinator reads the vote.
+                        # Block phase 2 until the simulated crash. The socket timeout
+                        # bounds the wait for the coordinator to close its connection.
+                        with self.lock:
+                            send(sock, reply)
+                            try:
+                                sock.shutdown(socket.SHUT_WR)
+                                sock.recv(1)
+                            finally:
+                                crash(self.hook, "after_vote_send")
                     else:
                         send(sock, reply)
-                    crash(self.hook, "after_vote_send")
                 elif action in FINAL:
                     tx = txid(message)
                     if self.hook == "drop_decision":
