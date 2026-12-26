@@ -1,0 +1,35 @@
+test_cli_output (test_replication.IntegrationTests.test_cli_output) ... ok
+test_concurrent_writes_converge (test_replication.IntegrationTests.test_concurrent_writes_converge) ... ok
+test_delete_survives_offline_replica (test_replication.IntegrationTests.test_delete_survives_offline_replica) ... ok
+test_gossip_round_limit (test_replication.IntegrationTests.test_gossip_round_limit) ... ok
+test_inaccessible_dependency_does_not_return_stale_value (test_replication.IntegrationTests.test_inaccessible_dependency_does_not_return_stale_value) ... ok
+test_majority_every_read_pair (test_replication.IntegrationTests.test_majority_every_read_pair) ... ok
+test_monotonic_reads (test_replication.IntegrationTests.test_monotonic_reads) ... ok
+test_monotonic_writes_and_buffer (test_replication.IntegrationTests.test_monotonic_writes_and_buffer) ... ok
+test_push_and_pull_are_directional (test_replication.IntegrationTests.test_push_and_pull_are_directional) ... ok
+test_read_one_write_all (test_replication.IntegrationTests.test_read_one_write_all) ... ok
+test_read_your_writes_after_move (test_replication.IntegrationTests.test_read_your_writes_after_move) ... ok
+test_reject_duplicate_votes (test_replication.IntegrationTests.test_reject_duplicate_votes) ... ok
+test_reject_unsafe_configuration (test_replication.IntegrationTests.test_reject_unsafe_configuration) ... ok
+test_reordered_delivery_with_retransmission (test_replication.IntegrationTests.test_reordered_delivery_with_retransmission) ... ok
+test_reply_waits_for_original_post (test_replication.IntegrationTests.test_reply_waits_for_original_post) ... ok
+test_two_failures_then_three (test_replication.IntegrationTests.test_two_failures_then_three) ... ok
+test_exhaustive_gifford_check (test_replication.LocalRuleTests.test_exhaustive_gifford_check) ... ok
+test_repeat_delivery_has_no_effect (test_replication.LocalRuleTests.test_repeat_delivery_has_no_effect) ... ok
+test_slide38_minimum_intersections (test_replication.LocalRuleTests.test_slide38_minimum_intersections) ... ok
+test_strict_quorum_inequalities (test_replication.LocalRuleTests.test_strict_quorum_inequalities) ... ok
+test_threshold_limits (test_replication.LocalRuleTests.test_threshold_limits) ... ok
+test_vector_dominance_is_componentwise (test_replication.LocalRuleTests.test_vector_dominance_is_componentwise) ... ok
+test_wrong_vector_size (test_replication.LocalRuleTests.test_wrong_vector_size) ... ok
+test_same_writer_cannot_reverse_fifo (test_replication.TraceTests.test_same_writer_cannot_reverse_fifo) ... ok
+test_slide08_incompatible_orders (test_replication.TraceTests.test_slide08_incompatible_orders) ... ok
+test_slide08_witness (test_replication.TraceTests.test_slide08_witness) ... ok
+test_slide10_independent_writes (test_replication.TraceTests.test_slide10_independent_writes) ... ok
+test_slide12_balance (test_replication.TraceTests.test_slide12_balance) ... ok
+test_slide12_causal_vs_fifo (test_replication.TraceTests.test_slide12_causal_vs_fifo) ... ok
+test_slide14_barrier (test_replication.TraceTests.test_slide14_barrier) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.196s
+
+OK

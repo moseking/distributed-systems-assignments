@@ -1,0 +1,829 @@
+{
+  "utc": "2026-12-15T09:52:43.308347+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "total": 45,
+  "pass": 45,
+  "fail": 0,
+  "tests": [
+    {
+      "id": "T01",
+      "objective": "Vector initialization",
+      "input": "V()",
+      "expected": "(0,0,0), immutable",
+      "actual": {
+        "initial": [
+          0,
+          0,
+          0
+        ],
+        "incremented": [
+          1,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "objective": "Componentwise comparison",
+      "input": "(4,1) vs (4,2); (5,3) vs (4,2)",
+      "expected": "S1 false; S2 true; equality true",
+      "actual": {
+        "dominance": [
+          false,
+          true,
+          true
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "objective": "Causal relation",
+      "input": "(2,0,1) -> (3,1,1)",
+      "expected": "precedes true, reverse false",
+      "actual": {
+        "forward": true,
+        "reverse": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "objective": "Concurrent events",
+      "input": "(2,0,1), (2,2,0)",
+      "expected": "concurrent true; neither dominates",
+      "actual": {
+        "concurrent": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "objective": "V_read updates after success",
+      "input": "external write S1; client reads S1",
+      "expected": "V_read=(1,0,0); V_write=zero",
+      "actual": {
+        "v_read": [
+          1,
+          0,
+          0
+        ],
+        "v_write": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "objective": "V_write updates after ACK",
+      "input": "write S1",
+      "expected": "V_write=(1,0,0); V_read remains zero",
+      "actual": {
+        "v_write": [
+          1,
+          0,
+          0
+        ],
+        "v_read": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "objective": "MR success without fetching",
+      "input": "read S1 twice after external write",
+      "expected": "same value; MR true; zero transfers",
+      "actual": {
+        "value": "a",
+        "transfers": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "objective": "MR violation before sync",
+      "input": "external S1 write; read S1 then stale S2, no auto_sync",
+      "expected": "MR false; RYW true; exception; no extra read",
+      "actual": {
+        "MR": false,
+        "RYW": true,
+        "reads": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "objective": "RYW immediate success",
+      "input": "client writes then reads S1",
+      "expected": "Alice; RYW true; no transfer",
+      "actual": {
+        "value": "Alice",
+        "RYW": true,
+        "transfers": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "objective": "RYW violation before sync",
+      "input": "client writes S1; reads S2 without sync",
+      "expected": "MR true; RYW false; no read",
+      "actual": {
+        "MR": true,
+        "RYW": false,
+        "reads": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "objective": "Stale replica detection is relative to session",
+      "input": "write S1; validate S1, S2",
+      "expected": "S1 allowed; S2 denied",
+      "actual": {
+        "S1": true,
+        "S2": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "objective": "Fetch exact missing prefix",
+      "input": "S1:1 and S1:2; S2 holds S1:1",
+      "expected": "only S1:2 transferred",
+      "actual": {
+        "missing": [
+          "S1:2"
+        ],
+        "transfers": [
+          [
+            "S1",
+            "S2",
+            "S1:2"
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "objective": "Write-set application updates clock and data",
+      "input": "apply S1:1 to S2",
+      "expected": "clock=(1,0,0), x=a, write retained",
+      "actual": {
+        "changed": true,
+        "state": {
+          "clock": [
+            1,
+            0,
+            0
+          ],
+          "data": {
+            "x": "a"
+          },
+          "applied": [
+            "S1:1"
+          ],
+          "available": true,
+          "sync_status": "idle"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "objective": "Prevent duplicate application",
+      "input": "apply same S1:1 twice",
+      "expected": "second false; one record; clock unchanged",
+      "actual": {
+        "second": false,
+        "records": 1,
+        "clock": [
+          1,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "objective": "Replica convergence",
+      "input": "concurrent S1 red/S2 blue; sync all",
+      "expected": "all clocks (1,1,0); same blue value",
+      "actual": {
+        "states": {
+          "S1": {
+            "clock": [
+              1,
+              1,
+              0
+            ],
+            "data": {
+              "x": "blue"
+            },
+            "applied": [
+              "S1:1",
+              "S2:1"
+            ],
+            "available": true,
+            "sync_status": "synced"
+          },
+          "S2": {
+            "clock": [
+              1,
+              1,
+              0
+            ],
+            "data": {
+              "x": "blue"
+            },
+            "applied": [
+              "S1:1",
+              "S2:1"
+            ],
+            "available": true,
+            "sync_status": "synced"
+          },
+          "S3": {
+            "clock": [
+              1,
+              1,
+              0
+            ],
+            "data": {
+              "x": "blue"
+            },
+            "applied": [
+              "S1:1",
+              "S2:1"
+            ],
+            "available": true,
+            "sync_status": "synced"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "objective": "Real network delay",
+      "input": "one transfer with delay=0.02s",
+      "expected": "elapsed >=0.02s; one actual transfer",
+      "actual": {
+        "elapsed_seconds": 0.020204099997499725,
+        "configured_seconds": 0.02
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "objective": "Multiple sequential reads",
+      "input": "read S1,S2,S3,S1,S2 after write",
+      "expected": "all a; V_read never decreases; five reads",
+      "actual": {
+        "values": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        "clocks": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "objective": "Multiple sequential writes",
+      "input": "three writes at S1",
+      "expected": "IDs S1:1..3, V_write=(3,0,0); V_read zero",
+      "actual": {
+        "ids": [
+          "S1:1",
+          "S1:2",
+          "S1:3"
+        ],
+        "v_write": [
+          3,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T19",
+      "objective": "Client switching on writes",
+      "input": "write S1,S2,S3 then read S1",
+      "expected": "causal contexts (1,0,0),(1,1,0),(1,1,1); final c",
+      "actual": {
+        "timestamps": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "final": "c"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T20",
+      "objective": "RYW recovery and revalidation",
+      "input": "S1 Alice then S2 stale",
+      "expected": "S2 returns Alice; both checks true after repair",
+      "actual": {
+        "before_RYW": false,
+        "after_allowed": true,
+        "value": "Alice"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "objective": "MR-only recovery",
+      "input": "external write S1; read S1 then S3",
+      "expected": "MR false before, true after; V_write zero",
+      "actual": {
+        "before_MR": false,
+        "after_MR": true,
+        "v_write": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T22",
+      "objective": "Dependency rejection",
+      "input": "deliver S1:2 before S1:1",
+      "expected": "DependencyError; S2 empty with zero clock",
+      "actual": {
+        "error": "DependencyError",
+        "state": {
+          "clock": [
+            0,
+            0,
+            0
+          ],
+          "data": {},
+          "applied": [],
+          "available": true,
+          "sync_status": "idle"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "objective": "Causal cross-origin recovery",
+      "input": "S2 response depends on S1 post; recover S3",
+      "expected": "S1:1 applied before S2:1; clock=(1,1,0)",
+      "actual": {
+        "order": [
+          "S1:1",
+          "S2:1"
+        ],
+        "clock": [
+          1,
+          1,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "objective": "Synchronization failure blocks read",
+      "input": "block S1->S2 after client write",
+      "expected": "SynchronizationError; V_read unchanged; zero reads",
+      "actual": {
+        "error": "SynchronizationError",
+        "reads": 0,
+        "v_read": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T25",
+      "objective": "Retry after link restoration",
+      "input": "partition, failed read, restore, retry",
+      "expected": "read a; sync_status=synced",
+      "actual": {
+        "value": "a",
+        "status": "synced"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T26",
+      "objective": "Timeout uses configured bound",
+      "input": "delay=0.2 timeout=0.1; injected sleeper",
+      "expected": "wait 0.1, NetworkError, zero transfers",
+      "actual": {
+        "wait_calls": [
+          0.1
+        ],
+        "transfers": [],
+        "error": "NetworkError"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T27",
+      "objective": "Fallback donor",
+      "input": "S1 offline, S3 has S1:1, read S2",
+      "expected": "fetch from S3 and return a",
+      "actual": {
+        "transfers": [
+          [
+            "S3",
+            "S2",
+            "S1:1"
+          ]
+        ],
+        "value": "a"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T28",
+      "objective": "Failed write does not update session",
+      "input": "S1 unavailable; write",
+      "expected": "ConnectionError; both vectors zero",
+      "actual": {
+        "v_write": [
+          0,
+          0,
+          0
+        ],
+        "v_read": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T29",
+      "objective": "No donor for required history",
+      "input": "recover S2 to (2,0,0), no writes exist",
+      "expected": "SynchronizationError; clock stays zero",
+      "actual": {
+        "error": "SynchronizationError",
+        "clock": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T30",
+      "objective": "Invalid vector inputs",
+      "input": "negative, bool component, unequal dimensions",
+      "expected": "ValueError for all three",
+      "actual": {
+        "rejected": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T31",
+      "objective": "Equal clocks are not concurrent or strict causal",
+      "input": "V=(1,2,3) compared with itself",
+      "expected": "dominates true; precedes/concurrent false",
+      "actual": {
+        "result": [
+          true,
+          false,
+          false
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T32",
+      "objective": "Concurrent replica fails dominance validation",
+      "input": "V_read=(1,0,0), S2=(0,1,0)",
+      "expected": "MR false even though S2 has a local update",
+      "actual": {
+        "MR": false,
+        "concurrent": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T33",
+      "objective": "Tampered duplicate payload rejected",
+      "input": "same write ID, different value",
+      "expected": "ValueError; original data preserved",
+      "actual": {
+        "value": "a",
+        "error": "ValueError"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T34",
+      "objective": "Malformed timestamp rejected",
+      "input": "timestamp increments non-origin component",
+      "expected": "ValueError before application",
+      "actual": {
+        "error": "ValueError"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T35",
+      "objective": "Read on offline replica does not update history",
+      "input": "S2 offline and zero session",
+      "expected": "ConnectionError; zero V_read and read_count",
+      "actual": {
+        "v_read": [
+          0,
+          0,
+          0
+        ],
+        "reads": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T36",
+      "objective": "Read does not claim client authored external writes",
+      "input": "external writes; successful read",
+      "expected": "V_write unchanged at zero",
+      "actual": {
+        "v_read": [
+          2,
+          0,
+          0
+        ],
+        "v_write": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T37",
+      "objective": "Initial divergence is real",
+      "input": "write only S1, no propagation",
+      "expected": "S1 a/(1,0,0); S2/S3 empty/zero",
+      "actual": {
+        "states": {
+          "S1": {
+            "clock": [
+              1,
+              0,
+              0
+            ],
+            "data": {
+              "x": "a"
+            },
+            "applied": [
+              "S1:1"
+            ],
+            "available": true,
+            "sync_status": "idle"
+          },
+          "S2": {
+            "clock": [
+              0,
+              0,
+              0
+            ],
+            "data": {},
+            "applied": [],
+            "available": true,
+            "sync_status": "idle"
+          },
+          "S3": {
+            "clock": [
+              0,
+              0,
+              0
+            ],
+            "data": {},
+            "applied": [],
+            "available": true,
+            "sync_status": "idle"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T38",
+      "objective": "Causal successor wins deterministic conflict rule",
+      "input": "concurrent red/blue; merge then write green",
+      "expected": "all replicas green after repair",
+      "actual": {
+        "values": [
+          "green",
+          "green",
+          "green"
+        ],
+        "timestamp": [
+          2,
+          1,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T39",
+      "objective": "Failed routed write repair keeps session unchanged",
+      "input": "write S1 then block S1->S2; write S2",
+      "expected": "SynchronizationError; V_write unchanged; no S2 write",
+      "actual": {
+        "v_write": [
+          1,
+          0,
+          0
+        ],
+        "S2_records": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T40",
+      "objective": "Seeded mixed-history integration",
+      "input": "seed=7; 60 local writes/repairs across replicas",
+      "expected": "all 60 unique writes converge, identical data/clocks",
+      "actual": {
+        "records": 60,
+        "goal": [
+          18,
+          22,
+          20
+        ],
+        "values": {
+          "k2": "57",
+          "k0": "55",
+          "k1": "56",
+          "k3": "58",
+          "k4": "59"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T41",
+      "objective": "Inbox refresh from slide 27",
+      "input": "S1 v2: five emails, S2 v1: three",
+      "expected": "Block v1; fetch S1:2 only; return five; V_write zero",
+      "actual": {
+        "transfers": [
+          [
+            "S1",
+            "S2",
+            "S1:2"
+          ]
+        ],
+        "inbox": "5 emails",
+        "v_write": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T42",
+      "objective": "Independent sessions",
+      "input": "A writes S1, B reads untouched S2, A reads S2",
+      "expected": "Only A requires repair; B's session remains at zero",
+      "actual": {
+        "a": [
+          1,
+          0,
+          0
+        ],
+        "b": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T43",
+      "objective": "Both checks fail; one donor is unreachable",
+      "input": "A observes S1:1 and S2:1; S3 cannot fetch S2:1 from its only donor",
+      "expected": "No stale read or session change; retry repairs both origins before reading",
+      "actual": {
+        "successful_reads": 2,
+        "recovered": {
+          "clock": [
+            1,
+            1,
+            0
+          ],
+          "data": {
+            "name": "Alice",
+            "inbox": "five"
+          },
+          "applied": [
+            "S1:1",
+            "S2:1"
+          ],
+          "available": true,
+          "sync_status": "synced"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T44",
+      "objective": "Repair must be revalidated",
+      "input": "Injected recovery returns without applying W1",
+      "expected": "Reject stale read, keep V_read zero",
+      "actual": {
+        "reads": 0,
+        "v_read": [
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T45",
+      "objective": "Invalid simulated durations",
+      "input": "NaN, infinity, negative delay, zero timeout",
+      "expected": "ValueError before any wait",
+      "actual": {
+        "rejected": 4
+      },
+      "status": "PASS"
+    }
+  ]
+}

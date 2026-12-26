@@ -1,0 +1,26 @@
+[SYSTEM] case=abort | Tx 101 | TCP 127.0.0.1
+[SYSTEM] Start P1 pid=28484 port=57735 hook=none
+[SYSTEM] Start P2 pid=14608 port=57736 hook=none
+[SYSTEM] Start P3 pid=12128 port=57737 hook=vote_abort
+[SYSTEM] Start COORD pid=6760 port=57738 hook=none
+LISTEN 57735
+LISTEN 57736
+LISTEN 57737
+LISTEN 57738
+[COORD] Tx 101 | Started -> Log START_2PC | WAIT
+[COORD] Tx 101 | Multicast VOTE_REQUEST
+[P1] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P1
+[P2] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P2
+[P3] Tx 101 | Lock conflict -> Log VOTE_ABORT | ABORTED
+[COORD] Tx 101 | Recv VOTE_ABORT from P3
+[COORD] Tx 101 | Log GLOBAL_ABORT
+[COORD] Tx 101 | Multicast GLOBAL_ABORT
+[P1] Tx 101 | Recv GLOBAL_ABORT -> WAL -> Rollback, value=0
+[COORD] Tx 101 | Recv ACK from P1
+[P2] Tx 101 | Recv GLOBAL_ABORT -> WAL -> Rollback, value=0
+[COORD] Tx 101 | Recv ACK from P2
+[P3] Tx 101 | Recv GLOBAL_ABORT -> WAL -> Abort, value=0
+[COORD] Tx 101 | Recv ACK from P3
+[SYSTEM] PASS | Tx 101 | GLOBAL_ABORT | ACK=3/3 | values=[0, 0, 0]

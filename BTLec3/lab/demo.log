@@ -1,0 +1,11 @@
+LOGICAL CLOCK SIMULATOR | workers=3 | mode=demo
+[P0] LOCAL EVENT | Lamport: 1 | Vector: [1, 0, 0] | Event: P0#1
+[P0] SEND MSG to P1 | Lamport: 2 | Vector: [2, 0, 0] | Event: P0#2 | Msg: P0#2
+[P1] RECV MSG fr P0 | Lamport: 3 | Vector: [2, 1, 0] | Event: P1#1 | Msg: P0#2 | Before: 0 [0, 0, 0] | Incoming: 2 [2, 0, 0]
+[P2] LOCAL EVENT | Lamport: 1 | Vector: [0, 0, 1] | Event: P2#1
+[P1] SEND MSG to P2 | Lamport: 4 | Vector: [2, 2, 0] | Event: P1#2 | Msg: P1#2
+[P2] CONFLICT DETECTED with P1! Vector [0, 0, 1] || [2, 2, 0] | P2#1 || P1#2
+[P2] RECV MSG fr P1 | Lamport: 5 | Vector: [2, 2, 2] | Event: P2#2 | Msg: P1#2 | Before: 1 [0, 0, 1] | Incoming: 4 [2, 2, 0]
+[P2] SEND MSG to P1 | Lamport: 6 | Vector: [2, 2, 3] | Event: P2#3 | Msg: P2#3
+[P1] RECV MSG fr P2 | Lamport: 7 | Vector: [2, 3, 3] | Event: P1#3 | Msg: P2#3 | Before: 4 [2, 2, 0] | Incoming: 6 [2, 2, 3]
+SUMMARY | events=8 | local=2 | sent=3 | received=3 | conflicts=1

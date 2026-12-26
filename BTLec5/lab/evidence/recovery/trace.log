@@ -1,0 +1,30 @@
+[SYSTEM] case=recovery | Tx 101 | TCP 127.0.0.1
+[SYSTEM] Start P1 pid=19192 port=57824 hook=none
+[SYSTEM] Start P2 pid=4360 port=57825 hook=none
+[SYSTEM] Start P3 pid=8688 port=57826 hook=none
+[SYSTEM] Start COORD pid=11332 port=57827 hook=after_decision_log
+LISTEN 57824
+LISTEN 57825
+LISTEN 57826
+LISTEN 57827
+[COORD] Tx 101 | Started -> Log START_2PC | WAIT
+[COORD] Tx 101 | Multicast VOTE_REQUEST
+[P1] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P1
+[P2] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P2
+[P3] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P3
+[COORD] Tx 101 | Log GLOBAL_COMMIT
+[SYSTEM] COORD stopped at injection point, exit=70
+[SYSTEM] Reboot COORD pid=24104 port=57827 hook=none
+[COORD] Tx 101 | Recover WAL -> keep GLOBAL_COMMIT
+LISTEN 57827
+[P1] Tx 101 | Query GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+[P2] Tx 101 | Query GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+[P3] Tx 101 | Query GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+[COORD] Tx 101 | Replay pending GLOBAL_COMMIT
+[COORD] Tx 101 | Recv ACK from P1
+[COORD] Tx 101 | Recv ACK from P2
+[COORD] Tx 101 | Recv ACK from P3
+[SYSTEM] PASS | Tx 101 | GLOBAL_COMMIT | ACK=3/3 | values=[1, 1, 1]

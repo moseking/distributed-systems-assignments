@@ -1,0 +1,35 @@
+[SYSTEM] case=blocking | Tx 101 | TCP 127.0.0.1
+[SYSTEM] Start P1 pid=4016 port=57894 hook=none
+[SYSTEM] Start P2 pid=7440 port=57895 hook=after_vote_send
+[SYSTEM] Start P3 pid=27116 port=57896 hook=none
+[SYSTEM] Start COORD pid=18976 port=57897 hook=after_votes
+LISTEN 57894
+LISTEN 57895
+LISTEN 57896
+LISTEN 57897
+[COORD] Tx 101 | Started -> Log START_2PC | WAIT
+[COORD] Tx 101 | Multicast VOTE_REQUEST
+[P1] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P1
+[P2] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P2
+[P3] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P3
+[SYSTEM] COORD stopped at injection point, exit=70
+[SYSTEM] P2 stopped at injection point, exit=70
+[SYSTEM] Reboot P2 pid=26220 port=57895 hook=none
+[P2] Tx 101 | Recover WAL -> READY, value=0
+LISTEN 57895
+[SYSTEM] COORD unavailable | P1=P2=P3=READY | value=0 | no local decision
+[SYSTEM] Reboot COORD pid=22840 port=57897 hook=none
+[COORD] Tx 101 | Recover WAL -> WAIT without a decision
+[COORD] Tx 101 | Log GLOBAL_ABORT
+LISTEN 57897
+[P1] Tx 101 | Query GLOBAL_ABORT -> WAL -> Rollback, value=0
+[COORD] Tx 101 | Replay pending GLOBAL_ABORT
+[COORD] Tx 101 | Recv ACK from P1
+[P3] Tx 101 | Query GLOBAL_ABORT -> WAL -> Rollback, value=0
+[P2] Tx 101 | Recv GLOBAL_ABORT -> WAL -> Rollback, value=0
+[COORD] Tx 101 | Recv ACK from P2
+[COORD] Tx 101 | Recv ACK from P3
+[SYSTEM] PASS | Tx 101 | GLOBAL_ABORT | ACK=3/3 | values=[0, 0, 0]

@@ -1,0 +1,2 @@
+# Core CLI, tests and optional Tk GUI use only Python's standard library.
+# Python >= 3.10. No pip packages are required.

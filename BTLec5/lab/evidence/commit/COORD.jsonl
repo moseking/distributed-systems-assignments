@@ -1,0 +1,8 @@
+{"node":"COORD","tx":"101","event":"START_2PC"}
+{"node":"COORD","tx":"101","event":"VOTE_REQUEST","target":"P1"}
+{"node":"COORD","tx":"101","event":"VOTE_REQUEST","target":"P2"}
+{"node":"COORD","tx":"101","event":"VOTE_REQUEST","target":"P3"}
+{"node":"COORD","tx":"101","event":"GLOBAL_COMMIT","votes":{"P1":"VOTE_COMMIT","P2":"VOTE_COMMIT","P3":"VOTE_COMMIT"}}
+{"node":"COORD","tx":"101","event":"ACK_RECEIVED","target":"P1"}
+{"node":"COORD","tx":"101","event":"ACK_RECEIVED","target":"P2"}
+{"node":"COORD","tx":"101","event":"ACK_RECEIVED","target":"P3"}

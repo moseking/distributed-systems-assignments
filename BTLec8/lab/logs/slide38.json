@@ -1,0 +1,615 @@
+{
+  "case": "slide38",
+  "events": [
+    "[SYSTEM] slide38: replica PIDs {'S1': 24548, 'S2': 26888, 'S3': 28388, 'S4': 6444, 'S5': 28532}, NR=3, NW=3, periodic=False",
+    "[CLIENT] Write user1=Bob v1, ACKs=['S1', 'S2', 'S3'], COMMITTED",
+    "[SYSTEM] S4 and S5 still missing user1 (v0)",
+    "[READ] ['S4', 'S5', 'S1'] versions [0, 0, 1] -> Bob",
+    "[GOSSIP] S3 <-> S4, push-pull: {'peer': 'S4', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}",
+    "[GOSSIP] S3 <-> S5, push-pull: {'peer': 'S5', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}",
+    "[SYSTEM] 5/5 replicas now agree on v1",
+    "[DELETE] Tombstone v2, ACKs=['S1', 'S2', 'S3']",
+    "[READ] S4 and S5 have Bob v1, S1 has a tombstone v2 -> DELETED",
+    "[GOSSIP] S3 <-> S4, push-pull: {'peer': 'S4', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}",
+    "[GOSSIP] S3 <-> S5, push-pull: {'peer': 'S5', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}",
+    "[SYSTEM] 5/5 replicas now agree on v2",
+    "[TOMBSTONE] Delayed Bob v1 on S5 rejected as stale, read -> DELETED",
+    "[FAILURE] S3-S5 stopped. Write: INDETERMINATE (2/3 ACKs). Read: QUORUM_UNAVAILABLE",
+    "[SYSTEM] All five replica processes and the coordinator exited normally"
+  ],
+  "observations": {
+    "after_write": {
+      "S1": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 24548
+      },
+      "S2": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 26888
+      },
+      "S3": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 28388
+      },
+      "S4": {
+        "record": null,
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 6444
+      },
+      "S5": {
+        "record": null,
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 28532
+      }
+    },
+    "after_put_gossip": {
+      "S1": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 24548
+      },
+      "S2": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 26888
+      },
+      "S3": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 2,
+          "successes": 2,
+          "failures": 0,
+          "last_peer": "S5"
+        },
+        "pid": 28388
+      },
+      "S4": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 6444
+      },
+      "S5": {
+        "record": {
+          "key": "user1",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 1797328854.0261436,
+          "update_id": "893549d21dbe43bbb0c3fb588681db14",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 28532
+      }
+    },
+    "after_delete_gossip": {
+      "S1": {
+        "record": {
+          "key": "user1",
+          "value": null,
+          "version_number": 2,
+          "is_tombstone": true,
+          "timestamp": 1797328854.1988592,
+          "update_id": "a23de86eff11418a8de12b9e811d14f1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 24548
+      },
+      "S2": {
+        "record": {
+          "key": "user1",
+          "value": null,
+          "version_number": 2,
+          "is_tombstone": true,
+          "timestamp": 1797328854.1988592,
+          "update_id": "a23de86eff11418a8de12b9e811d14f1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 26888
+      },
+      "S3": {
+        "record": {
+          "key": "user1",
+          "value": null,
+          "version_number": 2,
+          "is_tombstone": true,
+          "timestamp": 1797328854.1988592,
+          "update_id": "a23de86eff11418a8de12b9e811d14f1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        },
+        "gossip": {
+          "rounds": 4,
+          "successes": 4,
+          "failures": 0,
+          "last_peer": "S5"
+        },
+        "pid": 28388
+      },
+      "S4": {
+        "record": {
+          "key": "user1",
+          "value": null,
+          "version_number": 2,
+          "is_tombstone": true,
+          "timestamp": 1797328854.1988592,
+          "update_id": "a23de86eff11418a8de12b9e811d14f1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 6444
+      },
+      "S5": {
+        "record": {
+          "key": "user1",
+          "value": null,
+          "version_number": 2,
+          "is_tombstone": true,
+          "timestamp": 1797328854.1988592,
+          "update_id": "a23de86eff11418a8de12b9e811d14f1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        },
+        "gossip": {
+          "rounds": 0,
+          "successes": 0,
+          "failures": 0,
+          "last_peer": null
+        },
+        "pid": 28532
+      }
+    }
+  },
+  "pids": {
+    "S1": 24548,
+    "S2": 26888,
+    "S3": 28388,
+    "S4": 6444,
+    "S5": 28532
+  },
+  "coordinator_pid": 18400,
+  "endpoints": {
+    "S1": [
+      "127.0.0.1",
+      60408
+    ],
+    "S2": [
+      "127.0.0.1",
+      60409
+    ],
+    "S3": [
+      "127.0.0.1",
+      60412
+    ],
+    "S4": [
+      "127.0.0.1",
+      60413
+    ],
+    "S5": [
+      "127.0.0.1",
+      60414
+    ]
+  },
+  "nr": 3,
+  "nw": 3,
+  "rules": {
+    "read_write_overlap": true,
+    "write_write_overlap": true,
+    "safe": true
+  },
+  "periodic": false,
+  "interval": 2.0,
+  "write": {
+    "committed": true,
+    "outcome": "COMMITTED",
+    "record": {
+      "key": "user1",
+      "value": "Bob",
+      "version_number": 1,
+      "is_tombstone": false,
+      "timestamp": 1797328854.0261436,
+      "update_id": "893549d21dbe43bbb0c3fb588681db14",
+      "origin_replica": "COORDINATOR",
+      "operation_type": "PUT"
+    },
+    "acks": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "failures": {},
+    "contacted": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "uncontacted": [
+      "S4",
+      "S5"
+    ]
+  },
+  "read": {
+    "success": true,
+    "status": "FOUND",
+    "record": {
+      "key": "user1",
+      "value": "Bob",
+      "version_number": 1,
+      "is_tombstone": false,
+      "timestamp": 1797328854.0261436,
+      "update_id": "893549d21dbe43bbb0c3fb588681db14",
+      "origin_replica": "COORDINATOR",
+      "operation_type": "PUT"
+    },
+    "responses": {
+      "S4": null,
+      "S5": null,
+      "S1": {
+        "key": "user1",
+        "value": "Bob",
+        "version_number": 1,
+        "is_tombstone": false,
+        "timestamp": 1797328854.0261436,
+        "update_id": "893549d21dbe43bbb0c3fb588681db14",
+        "origin_replica": "COORDINATOR",
+        "operation_type": "PUT"
+      }
+    },
+    "failures": {}
+  },
+  "put_S3_S4": {
+    "peer": "S4",
+    "mode": "push-pull",
+    "missing_push": [
+      "user1"
+    ],
+    "missing_pull": [],
+    "sent": 1,
+    "received": 0
+  },
+  "put_S3_S5": {
+    "peer": "S5",
+    "mode": "push-pull",
+    "missing_push": [
+      "user1"
+    ],
+    "missing_pull": [],
+    "sent": 1,
+    "received": 0
+  },
+  "delete": {
+    "committed": true,
+    "outcome": "COMMITTED",
+    "record": {
+      "key": "user1",
+      "value": null,
+      "version_number": 2,
+      "is_tombstone": true,
+      "timestamp": 1797328854.1988592,
+      "update_id": "a23de86eff11418a8de12b9e811d14f1",
+      "origin_replica": "COORDINATOR",
+      "operation_type": "DELETE"
+    },
+    "acks": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "failures": {},
+    "contacted": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "uncontacted": [
+      "S4",
+      "S5"
+    ]
+  },
+  "mixed_read": {
+    "success": true,
+    "status": "DELETED",
+    "record": {
+      "key": "user1",
+      "value": null,
+      "version_number": 2,
+      "is_tombstone": true,
+      "timestamp": 1797328854.1988592,
+      "update_id": "a23de86eff11418a8de12b9e811d14f1",
+      "origin_replica": "COORDINATOR",
+      "operation_type": "DELETE"
+    },
+    "responses": {
+      "S4": {
+        "key": "user1",
+        "value": "Bob",
+        "version_number": 1,
+        "is_tombstone": false,
+        "timestamp": 1797328854.0261436,
+        "update_id": "893549d21dbe43bbb0c3fb588681db14",
+        "origin_replica": "COORDINATOR",
+        "operation_type": "PUT"
+      },
+      "S5": {
+        "key": "user1",
+        "value": "Bob",
+        "version_number": 1,
+        "is_tombstone": false,
+        "timestamp": 1797328854.0261436,
+        "update_id": "893549d21dbe43bbb0c3fb588681db14",
+        "origin_replica": "COORDINATOR",
+        "operation_type": "PUT"
+      },
+      "S1": {
+        "key": "user1",
+        "value": null,
+        "version_number": 2,
+        "is_tombstone": true,
+        "timestamp": 1797328854.1988592,
+        "update_id": "a23de86eff11418a8de12b9e811d14f1",
+        "origin_replica": "COORDINATOR",
+        "operation_type": "DELETE"
+      }
+    },
+    "failures": {}
+  },
+  "delete_S3_S4": {
+    "peer": "S4",
+    "mode": "push-pull",
+    "missing_push": [
+      "user1"
+    ],
+    "missing_pull": [],
+    "sent": 1,
+    "received": 0
+  },
+  "delete_S3_S5": {
+    "peer": "S5",
+    "mode": "push-pull",
+    "missing_push": [
+      "user1"
+    ],
+    "missing_pull": [],
+    "sent": 1,
+    "received": 0
+  },
+  "delayed_put": {
+    "replica_id": "S5",
+    "ack": false,
+    "update_id": "893549d21dbe43bbb0c3fb588681db14",
+    "version_number": 1,
+    "fingerprint": "84bfc6170b61f0eedefee283d07d9abf77f7884ab1c2c3deee0d0f3bb40f52eb",
+    "status": "stale"
+  },
+  "after_delete": {
+    "success": true,
+    "status": "DELETED",
+    "record": {
+      "key": "user1",
+      "value": null,
+      "version_number": 2,
+      "is_tombstone": true,
+      "timestamp": 1797328854.1988592,
+      "update_id": "a23de86eff11418a8de12b9e811d14f1",
+      "origin_replica": "COORDINATOR",
+      "operation_type": "DELETE"
+    },
+    "responses": {
+      "S4": {
+        "key": "user1",
+        "value": null,
+        "version_number": 2,
+        "is_tombstone": true,
+        "timestamp": 1797328854.1988592,
+        "update_id": "a23de86eff11418a8de12b9e811d14f1",
+        "origin_replica": "COORDINATOR",
+        "operation_type": "DELETE"
+      },
+      "S5": {
+        "key": "user1",
+        "value": null,
+        "version_number": 2,
+        "is_tombstone": true,
+        "timestamp": 1797328854.1988592,
+        "update_id": "a23de86eff11418a8de12b9e811d14f1",
+        "origin_replica": "COORDINATOR",
+        "operation_type": "DELETE"
+      },
+      "S1": {
+        "key": "user1",
+        "value": null,
+        "version_number": 2,
+        "is_tombstone": true,
+        "timestamp": 1797328854.1988592,
+        "update_id": "a23de86eff11418a8de12b9e811d14f1",
+        "origin_replica": "COORDINATOR",
+        "operation_type": "DELETE"
+      }
+    },
+    "failures": {}
+  },
+  "failed_write": {
+    "committed": false,
+    "outcome": "INDETERMINATE",
+    "record": {
+      "key": "other",
+      "value": "partial",
+      "version_number": 3,
+      "is_tombstone": false,
+      "timestamp": 1797328854.5810516,
+      "update_id": "0888d48050374ed4b8cd640dd271e777",
+      "origin_replica": "COORDINATOR",
+      "operation_type": "PUT"
+    },
+    "acks": [
+      "S1",
+      "S2"
+    ],
+    "failures": {
+      "S3": "timed out",
+      "S4": "timed out",
+      "S5": "timed out"
+    },
+    "contacted": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "uncontacted": []
+  },
+  "failed_read": {
+    "success": false,
+    "status": "QUORUM_UNAVAILABLE",
+    "responses": [
+      "S1",
+      "S2"
+    ],
+    "failures": {
+      "S3": "timed out",
+      "S4": "timed out",
+      "S5": "timed out"
+    }
+  },
+  "exit_codes": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 0,
+    "S4": 0,
+    "S5": 0,
+    "COORDINATOR": 0
+  }
+}

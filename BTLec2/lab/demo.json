@@ -1,0 +1,264 @@
+{
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows",
+    "transport": "TCP loopback"
+  },
+  "peers": {
+    "ok": true,
+    "peers": [
+      {
+        "name": "binh",
+        "host": "127.0.0.1",
+        "port": 5102,
+        "id": 18,
+        "updated_at": 1797299055.8103318
+      },
+      {
+        "name": "chi",
+        "host": "127.0.0.1",
+        "port": 5103,
+        "id": 30,
+        "updated_at": 1797299056.2848723
+      },
+      {
+        "name": "an",
+        "host": "127.0.0.1",
+        "port": 5101,
+        "id": 40,
+        "updated_at": 1797299055.3455412
+      }
+    ],
+    "fingers": [
+      {
+        "index": 0,
+        "start": 41,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      },
+      {
+        "index": 1,
+        "start": 42,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      },
+      {
+        "index": 2,
+        "start": 44,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      },
+      {
+        "index": 3,
+        "start": 48,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      },
+      {
+        "index": 4,
+        "start": 56,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      },
+      {
+        "index": 5,
+        "start": 72,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      },
+      {
+        "index": 6,
+        "start": 104,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      },
+      {
+        "index": 7,
+        "start": 168,
+        "node": {
+          "name": "binh",
+          "host": "127.0.0.1",
+          "port": 5102,
+          "id": 18,
+          "updated_at": 1797299055.8103318
+        }
+      }
+    ],
+    "compact_entries": 1
+  },
+  "register": {
+    "ok": true,
+    "owner": "chi",
+    "replica_at": "an",
+    "visited": [
+      "an",
+      "binh",
+      "chi"
+    ],
+    "hops": [
+      {
+        "from": "an",
+        "to": "binh",
+        "finger": 7
+      },
+      {
+        "from": "binh",
+        "to": "chi",
+        "finger": 0
+      }
+    ]
+  },
+  "first": {
+    "lookup": {
+      "ok": true,
+      "record": {
+        "name": "chi",
+        "endpoint": "127.0.0.1:5103",
+        "version": 1797299056.9918516
+      },
+      "owner": "chi",
+      "visited": [
+        "binh",
+        "chi"
+      ],
+      "replica": false,
+      "hops": [
+        {
+          "from": "binh",
+          "to": "chi",
+          "finger": 0
+        }
+      ]
+    },
+    "delivery": {
+      "ok": true
+    }
+  },
+  "before_stop": [
+    "Node chi | id=30 | endpoint=127.0.0.1:5103",
+    "Finger table:",
+    "  start= 31 -> an (40)",
+    "  start= 32 -> an (40)",
+    "  start= 34 -> an (40)",
+    "  start= 38 -> an (40)",
+    "  start= 46 -> binh (18)",
+    "  start= 62 -> binh (18)",
+    "  start= 94 -> binh (18)",
+    "  start=158 -> binh (18)",
+    "",
+    "[Message from An] Xin chao Chi"
+  ],
+  "after_ip_change": {
+    "lookup": {
+      "ok": true,
+      "record": {
+        "name": "chi",
+        "endpoint": "127.0.0.2:5103",
+        "version": 1797299057.5844722
+      },
+      "owner": "chi",
+      "visited": [
+        "binh",
+        "chi"
+      ],
+      "replica": false,
+      "hops": [
+        {
+          "from": "binh",
+          "to": "chi",
+          "finger": 0
+        }
+      ]
+    },
+    "delivery": {
+      "ok": true
+    }
+  },
+  "register_alias": {
+    "ok": true,
+    "owner": "binh",
+    "replica_at": "chi",
+    "visited": [
+      "an",
+      "binh"
+    ],
+    "hops": [
+      {
+        "from": "an",
+        "to": "binh",
+        "finger": 0
+      }
+    ]
+  },
+  "after_owner_failure": {
+    "lookup": {
+      "ok": true,
+      "record": {
+        "name": "nhom",
+        "endpoint": "127.0.0.2:5103",
+        "version": 1797299058.256954
+      },
+      "owner": "chi",
+      "replica": true,
+      "visited": [
+        "an",
+        "chi"
+      ],
+      "failed_owner": "binh"
+    },
+    "delivery": {
+      "ok": true
+    }
+  },
+  "after_stop": [
+    "Node chi | id=30 | endpoint=127.0.0.2:5103",
+    "Finger table:",
+    "  start= 31 -> an (40)",
+    "  start= 32 -> an (40)",
+    "  start= 34 -> an (40)",
+    "  start= 38 -> an (40)",
+    "  start= 46 -> binh (18)",
+    "  start= 62 -> binh (18)",
+    "  start= 94 -> binh (18)",
+    "  start=158 -> binh (18)",
+    "",
+    "[Message from An] Xin chao Chi",
+    "",
+    "[Message from An] Test 2"
+  ]
+}

@@ -1,0 +1,19 @@
+[SYSTEM] Started: Client-A -> Session Proxy -> S1, S2, S3; clocks=(0, 0, 0)
+[S1] Applied S1:1; State Updated to (1, 0, 0)
+[S2] Applied S2:1; State Updated to (0, 1, 0)
+[PROXY] Fetching missing Write Set S2:1 from S2 -> S1
+[NETWORK] Delay 0.050s: S2 -> S1
+[S1] Applied S2:1; State Updated to (1, 1, 0)
+[PROXY] Recovery complete: S1 clock (1, 1, 0)
+[PROXY] Fetching missing Write Set S1:1 from S1 -> S2
+[NETWORK] Delay 0.050s: S1 -> S2
+[S2] Applied S1:1; State Updated to (1, 1, 0)
+[PROXY] Recovery complete: S2 clock (1, 1, 0)
+[PROXY] Fetching missing Write Set S1:1 from S1 -> S3
+[NETWORK] Delay 0.050s: S1 -> S3
+[PROXY] Fetching missing Write Set S2:1 from S1 -> S3
+[NETWORK] Delay 0.050s: S1 -> S3
+[S3] Applied S1:1; State Updated to (1, 0, 0)
+[S3] Applied S2:1; State Updated to (1, 1, 0)
+[PROXY] Recovery complete: S3 clock (1, 1, 0)
+[CHECK] All replicas converged after explicit anti-entropy; concurrent conflict rule is deterministic

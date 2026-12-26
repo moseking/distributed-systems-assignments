@@ -1,0 +1,7 @@
+[SYSTEM] periodic: replica PIDs {'S1': 17008, 'S2': 17500, 'S3': 1872, 'S4': 372, 'S5': 2844}, NR=3, NW=3, periodic=True
+[CLIENT] WRITE user1 v1, ACKs=['S1', 'S2', 'S3']
+[PERIODIC] 5/5 replicas agree. Successful rounds initiated by each node: {'S1': 1, 'S2': 1, 'S3': 1, 'S4': 1, 'S5': 1}
+[CLIENT] DELETE user1 v2, ACKs=['S1', 'S2', 'S3']
+[PERIODIC] 5/5 replicas agree. Successful rounds initiated by each node: {'S1': 1, 'S2': 1, 'S3': 1, 'S4': 1, 'S5': 1}
+[READ] user1 -> DELETED
+[SYSTEM] All five replica processes and the coordinator exited normally

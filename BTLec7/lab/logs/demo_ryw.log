@@ -1,0 +1,15 @@
+[SYSTEM] Started: Client-A -> Session Proxy -> S1, S2, S3; clocks=(0, 0, 0)
+[CLIENT] Write (Profile Name = 'Alice') -> Sent to Server S1
+[S1] Applied S1:1; State Updated to (1, 0, 0)
+[S1] Write ACK S1:1 | Client V_write updated to (1, 0, 0)
+[CHECK] W1 = S1:1; S2 still at (0, 0, 0)
+[SYSTEM] Routing Client Read to S2... Clock = (0, 0, 0)
+[PROXY] Validation MR=True (V_read=(0, 0, 0)); RYW=False (V_write=(1, 0, 0))
+[PROXY] Validation Failed! S2 is stale for this session
+[PROXY] Fetching missing Write Set S1:1 from S1 -> S2
+[NETWORK] Delay 0.050s: S1 -> S2
+[S2] Applied S1:1; State Updated to (1, 0, 0)
+[PROXY] Recovery complete: S2 clock (1, 0, 0)
+[PROXY] Re-validation MR=True; RYW=True
+[S2] Read R1 Executed -> Returns 'Alice'; V_read=(1, 0, 0)
+[CLIENT] Read-Your-Writes Guarantee Preserved!

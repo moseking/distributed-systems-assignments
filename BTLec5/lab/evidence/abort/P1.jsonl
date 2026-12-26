@@ -1,0 +1,4 @@
+{"node":"P1","tx":"101","event":"INIT"}
+{"node":"P1","tx":"101","event":"VOTE_COMMIT","delta":1}
+{"node":"P1","tx":"101","event":"GLOBAL_ABORT"}
+{"node":"P1","tx":"101","event":"ACK","decision":"GLOBAL_ABORT"}

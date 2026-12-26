@@ -1,0 +1,76 @@
+test_01_all_commit (test_2pc_failures.ProcessLab.test_01_all_commit) ... ok
+test_02_one_abort_vote (test_2pc_failures.ProcessLab.test_02_one_abort_vote) ... ok
+test_03_crash_before_vote (test_2pc_failures.ProcessLab.test_03_crash_before_vote) ... ok
+test_04_crash_after_vote_log (test_2pc_failures.ProcessLab.test_04_crash_after_vote_log) ... ok
+test_04b_crash_after_vote_send (test_2pc_failures.ProcessLab.test_04b_crash_after_vote_send) ... ok
+test_05_coordinator_crash_after_start (test_2pc_failures.ProcessLab.test_05_coordinator_crash_after_start) ... ok
+test_06_coordinator_crash_after_requests (test_2pc_failures.ProcessLab.test_06_coordinator_crash_after_requests) ... ok
+test_07_coordinator_crash_after_votes (test_2pc_failures.ProcessLab.test_07_coordinator_crash_after_votes) ... ok
+test_08_coordinator_crash_after_commit_log (test_2pc_failures.ProcessLab.test_08_coordinator_crash_after_commit_log) ... ok
+test_09_coordinator_crash_after_abort_log (test_2pc_failures.ProcessLab.test_09_coordinator_crash_after_abort_log) ... ok
+test_10_participant_crash_before_decision_log (test_2pc_failures.ProcessLab.test_10_participant_crash_before_decision_log) ... ok
+test_11_participant_crash_after_decision_log (test_2pc_failures.ProcessLab.test_11_participant_crash_after_decision_log) ... ok
+test_12_participant_crash_after_ack (test_2pc_failures.ProcessLab.test_12_participant_crash_after_ack) ... ok
+test_13_lost_decision_P1 (test_2pc_failures.ProcessLab.test_13_lost_decision_P1) ... ok
+test_13_lost_decision_P2 (test_2pc_failures.ProcessLab.test_13_lost_decision_P2) ... ok
+test_13_lost_decision_P3 (test_2pc_failures.ProcessLab.test_13_lost_decision_P3) ... ok
+test_14_lost_ack (test_2pc_failures.ProcessLab.test_14_lost_ack) ... ok
+test_15_unresponsive_participant_timeout (test_2pc_failures.ProcessLab.test_15_unresponsive_participant_timeout) ... ok
+test_16_ready_restart_blocks_until_decision (test_2pc_failures.ProcessLab.test_16_ready_restart_blocks_until_decision) ... ok
+test_17_final_state_restart (test_2pc_failures.ProcessLab.test_17_final_state_restart) ... ok
+test_18_coordinator_replay_durable_decision (test_2pc_failures.ProcessLab.test_18_coordinator_replay_durable_decision) ... ok
+test_19_duplicate_vote_request (test_2pc_failures.ProcessLab.test_19_duplicate_vote_request) ... ok
+test_20_duplicate_decision (test_2pc_failures.ProcessLab.test_20_duplicate_decision) ... ok
+test_20b_duplicate_abort (test_2pc_failures.ProcessLab.test_20b_duplicate_abort) ... ok
+test_21_decision_after_completion (test_2pc_failures.ProcessLab.test_21_decision_after_completion) ... ok
+test_22_temporary_disconnection (test_2pc_failures.ProcessLab.test_22_temporary_disconnection) ... ok
+test_23_malformed_response (test_2pc_failures.ProcessLab.test_23_malformed_response) ... ok
+test_23b_partial_response (test_2pc_failures.ProcessLab.test_23b_partial_response) ... ok
+test_24_only_some_ready (test_2pc_failures.ProcessLab.test_24_only_some_ready) ... ok
+test_multiple_transaction_ids (test_2pc_failures.ProcessLab.test_multiple_transaction_ids) ... ok
+test_slide_33_two_crashes_and_blocking (test_2pc_failures.ProcessLab.test_slide_33_two_crashes_and_blocking) ... ok
+test_slide_54_abort_and_reboot (test_2pc_failures.ProcessLab.test_slide_54_abort_and_reboot) ... ok
+test_cannot_transmit_unlogged_decision (test_2pc_unit.StateMachineUnitTests.test_cannot_transmit_unlogged_decision) ... ok
+[P1] Tx A | Log VOTE_COMMIT | READY
+[P1] Tx A | Recv GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+[P1] Tx A | Recover WAL -> GLOBAL_COMMIT, value=1
+test_commit_applied_once_across_reboot (test_2pc_unit.StateMachineUnitTests.test_commit_applied_once_across_reboot) ... ok
+test_commit_requires_ready (test_2pc_unit.StateMachineUnitTests.test_commit_requires_ready) ... ok
+[P1] Tx A | Log VOTE_COMMIT | READY
+[P1] Tx A | Recv GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+test_conflicting_decision_rejected (test_2pc_unit.StateMachineUnitTests.test_conflicting_decision_rejected) ... ok
+[COORD] Tx A | Recover WAL -> keep GLOBAL_COMMIT
+test_coordinator_keeps_durable_commit (test_2pc_unit.StateMachineUnitTests.test_coordinator_keeps_durable_commit) ... ok
+[COORD] Tx A | Recover WAL -> WAIT without a decision
+[COORD] Tx A | Log GLOBAL_ABORT
+test_coordinator_wait_recovery_aborts (test_2pc_unit.StateMachineUnitTests.test_coordinator_wait_recovery_aborts) ... ok
+test_corrupt_complete_record_rejected (test_2pc_unit.StateMachineUnitTests.test_corrupt_complete_record_rejected) ... ok
+[P1] Tx A | Log VOTE_COMMIT | READY
+[P1] Tx A | Recv GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+test_fsync_before_vote_and_ack (test_2pc_unit.StateMachineUnitTests.test_fsync_before_vote_and_ack) ... ok
+[P1] Tx A | Recover WAL -> INIT, value=0
+test_init_recovery_aborts_locally (test_2pc_unit.StateMachineUnitTests.test_init_recovery_aborts_locally) ... ok
+[P1] Tx A | Log VOTE_COMMIT | READY
+[P1] Tx A | Recover WAL -> READY, value=0
+[P1] Tx B | Lock conflict -> Log VOTE_ABORT | ABORTED
+[P1] Tx A | Recv GLOBAL_ABORT -> WAL -> Rollback, value=0
+[P1] Tx C | Log VOTE_COMMIT | READY
+test_lock_survives_reboot_and_releases_on_abort (test_2pc_unit.StateMachineUnitTests.test_lock_survives_reboot_and_releases_on_abort) ... ok
+[P1] Tx A | Log VOTE_COMMIT | READY
+[P1] Tx A | Recover WAL -> READY, value=0
+test_query_obeys_same_crash_boundary_as_direct_decision (test_2pc_unit.StateMachineUnitTests.test_query_obeys_same_crash_boundary_as_direct_decision) ... ok
+[P1] Tx A | Recover WAL -> READY, value=0
+test_ready_recovery_remains_blocked (test_2pc_unit.StateMachineUnitTests.test_ready_recovery_remains_blocked) ... ok
+test_sync_failure_prevents_positive_vote (test_2pc_unit.StateMachineUnitTests.test_sync_failure_prevents_positive_vote) ... ok
+test_torn_final_wal_line_ignored (test_2pc_unit.StateMachineUnitTests.test_torn_final_wal_line_ignored) ... ok
+[P1] Tx A | Log VOTE_COMMIT | READY
+[P1] Tx A | Recv GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+test_wal_order_and_idempotent_decision (test_2pc_unit.StateMachineUnitTests.test_wal_order_and_idempotent_decision) ... ok
+[P1] Tx A | Log VOTE_COMMIT | READY
+[P1] Tx A | Recover WAL -> READY, value=0
+test_wrong_transaction_query_does_not_unblock (test_2pc_unit.StateMachineUnitTests.test_wrong_transaction_query_does_not_unblock) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 116.610s
+
+OK

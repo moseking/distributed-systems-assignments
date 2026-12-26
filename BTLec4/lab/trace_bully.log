@@ -1,0 +1,31 @@
+  0.017s [SYSTEM] UDP 127.0.0.1 | P1=63844 P2=63845 P3=63846 P4=63847 P5=63848 | initial leader=P5
+  0.056s [P1] Recv HEARTBEAT from P5
+  0.057s [P2] Recv HEARTBEAT from P5
+  0.057s [P3] Recv HEARTBEAT from P5
+  0.058s [P4] Recv HEARTBEAT from P5
+  0.171s [VERIFY] P1..P4 each received at least 2 heartbeats from P5.
+  0.181s [SYSTEM] Active Leader P5 terminated. Thread stopped, socket closed.
+  0.668s [P1] Heartbeat timeout for P5 (0.50s)
+  0.669s [P3] Heartbeat timeout for P5 (0.50s)
+  0.669s [P4] Heartbeat timeout for P5 (0.50s)
+  0.670s [P2] Heartbeat timeout for P5 (0.50s)
+  0.762s [P2] Timeout detected! Initiating Election...
+  0.762s [P2] Send ELECTION -> P3, P4, P5
+  0.763s [P3] Recv ELECTION -> Reply OK to P2
+  0.763s [P3] Send ELECTION -> P4, P5
+  0.764s [P2] Recv OK from P3 -> wait for COORDINATOR
+  0.769s [P4] Recv ELECTION -> Reply OK to P2
+  0.769s [P4] Send ELECTION -> P5
+  0.770s [P2] Recv OK from P4 -> wait for COORDINATOR
+  0.770s [P4] Recv ELECTION -> Reply OK to P3
+  0.770s [P3] Recv OK from P4 -> wait for COORDINATOR
+  1.027s [P4] Timeout waiting for P5 -> NEW LEADER!
+  1.027s [P4] Broadcast COORDINATOR victory to P1, P2, P3
+  1.028s [P1] Recv COORDINATOR from P4 -> leader=P4
+  1.028s [P2] Recv COORDINATOR from P4 -> leader=P4
+  1.029s [P3] Recv COORDINATOR from P4 -> leader=P4
+  1.044s [P1] Recv HEARTBEAT from P4
+  1.044s [P2] Recv HEARTBEAT from P4
+  1.044s [P3] Recv HEARTBEAT from P4
+  1.154s [VERIFY] P1->P4, P2->P4, P3->P4, P4->P4
+  1.154s [VERIFY] PASS: P4 elected. All followers confirmed 2+ new heartbeats.

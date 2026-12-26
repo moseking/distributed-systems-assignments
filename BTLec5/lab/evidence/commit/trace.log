@@ -1,0 +1,26 @@
+[SYSTEM] case=commit | Tx 101 | TCP 127.0.0.1
+[SYSTEM] Start P1 pid=564 port=57777 hook=none
+[SYSTEM] Start P2 pid=24216 port=57778 hook=none
+[SYSTEM] Start P3 pid=27224 port=57779 hook=none
+[SYSTEM] Start COORD pid=9748 port=57780 hook=none
+LISTEN 57777
+LISTEN 57778
+LISTEN 57779
+LISTEN 57780
+[COORD] Tx 101 | Started -> Log START_2PC | WAIT
+[COORD] Tx 101 | Multicast VOTE_REQUEST
+[P1] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P1
+[P2] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P2
+[P3] Tx 101 | Log VOTE_COMMIT | READY
+[COORD] Tx 101 | Recv VOTE_COMMIT from P3
+[COORD] Tx 101 | Log GLOBAL_COMMIT
+[COORD] Tx 101 | Multicast GLOBAL_COMMIT
+[P1] Tx 101 | Recv GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+[COORD] Tx 101 | Recv ACK from P1
+[P2] Tx 101 | Recv GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+[COORD] Tx 101 | Recv ACK from P2
+[P3] Tx 101 | Recv GLOBAL_COMMIT -> WAL -> Apply +1, value=1
+[COORD] Tx 101 | Recv ACK from P3
+[SYSTEM] PASS | Tx 101 | GLOBAL_COMMIT | ACK=3/3 | values=[1, 1, 1]

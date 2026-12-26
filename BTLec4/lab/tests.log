@@ -1,0 +1,20 @@
+test_heartbeat_resets_timeout (test_bully_lab.ProtocolTests.test_heartbeat_resets_timeout) ... ok
+test_late_heartbeat_cancels_suspicion (test_bully_lab.ProtocolTests.test_late_heartbeat_cancels_suspicion) ... ok
+test_lower_ok_and_announcement_are_ignored (test_bully_lab.ProtocolTests.test_lower_ok_and_announcement_are_ignored) ... ok
+test_missing_announcement_retries (test_bully_lab.ProtocolTests.test_missing_announcement_retries) ... ok
+test_ok_blocks_self_promotion (test_bully_lab.ProtocolTests.test_ok_blocks_self_promotion) ... ok
+test_only_current_leader_resets_detector (test_bully_lab.ProtocolTests.test_only_current_leader_resets_detector) ... ok
+test_recover_lost_coordinator_by_retry (test_bully_lab.ProtocolTests.test_recover_lost_coordinator_by_retry) ... ok
+test_reply_then_take_over_without_duplicate_round (test_bully_lab.ProtocolTests.test_reply_then_take_over_without_duplicate_round) ... ok
+test_stale_round_cannot_replace_winner (test_bully_lab.ProtocolTests.test_stale_round_cannot_replace_winner) ... ok
+test_timeout_then_victory_broadcast (test_bully_lab.ProtocolTests.test_timeout_then_victory_broadcast) ... ok
+test_cli_log_matches_console (test_bully_lab.SocketTests.test_cli_log_matches_console) ... ok
+test_default_trace_and_convergence (test_bully_lab.SocketTests.test_default_trace_and_convergence) ... ok
+test_different_initiators_same_winner (test_bully_lab.SocketTests.test_different_initiators_same_winner) ... ok
+test_healthy_cluster_and_cleanup (test_bully_lab.SocketTests.test_healthy_cluster_and_cleanup) ... ok
+test_second_crash_elects_next_highest (test_bully_lab.SocketTests.test_second_crash_elects_next_highest) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 10.431s
+
+OK

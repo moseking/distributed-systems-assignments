@@ -1,0 +1,20 @@
+test_all_keys_from_all_sources_on_uniform_rings (test_mini_dht.RoutingTests.test_all_keys_from_all_sources_on_uniform_rings) ... ok
+test_collision_does_not_change_membership (test_mini_dht.RoutingTests.test_collision_does_not_change_membership) ... ok
+test_finger_rows_after_join (test_mini_dht.RoutingTests.test_finger_rows_after_join) ... ok
+test_loop_stops (test_mini_dht.RoutingTests.test_loop_stops) ... ok
+test_ring_boundaries (test_mini_dht.RoutingTests.test_ring_boundaries) ... ok
+test_routing_uses_only_local_table (test_mini_dht.RoutingTests.test_routing_uses_only_local_table) ... ok
+test_single_node_register_and_lookup (test_mini_dht.RoutingTests.test_single_node_register_and_lookup) ... ok
+test_stale_membership_and_record_rejected (test_mini_dht.RoutingTests.test_stale_membership_and_record_rejected) ... ok
+test_alias_moves_to_new_owner_on_join (test_mini_dht.SocketTests.test_alias_moves_to_new_owner_on_join) ... ok
+test_auto_publish_after_ip_change (test_mini_dht.SocketTests.test_auto_publish_after_ip_change) ... ok
+test_both_ip_change_and_primary_failure (test_mini_dht.SocketTests.test_both_ip_change_and_primary_failure) ... ok
+test_dead_destination_not_reported_delivered (test_mini_dht.SocketTests.test_dead_destination_not_reported_delivered) ... ok
+test_primary_down_replica_delivers_without_false_write_success (test_mini_dht.SocketTests.test_primary_down_replica_delivers_without_false_write_success) ... ok
+test_primary_rejoin_recovers_alias (test_mini_dht.SocketTests.test_primary_rejoin_recovers_alias) ... ok
+test_unavailable_intermediate_skipped (test_mini_dht.SocketTests.test_unavailable_intermediate_skipped) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 19.649s
+
+OK

@@ -1,0 +1,39 @@
+INT1405 | Lecture 06 | local simulation | seed=6
+
+--- traces ---
+[08] A | witness = P2:Wb -> P3:Rb -> P4:Rb -> P1:Wa -> P3:Ra -> P4:Ra
+[08] B | witness = none
+[10] linked | P3=ab P4=ab | causal=True
+[10] independent | P3=ab P4=ba | causal=True
+[12] linked | P3=ba P4=ab | FIFO=True causal=False
+[12] deposit-interest=132.00 USD | interest-deposit=130.00 USD | delta=2.00 USD
+[14] S then R=b | R before S=a
+
+--- sessions ---
+[MR] S1=5, S2 before=2 (1, 0, 0, 0, 0), S2 returned=5 (2, 0, 0, 0, 0)
+[RYW] S3 before=None, V_write=(3, 0, 0, 0, 0), S3 returned=updated
+[MW] config arrived first | pending=1 visible=None
+[MW] S3 applied=['library', 'config']
+[WFR] reply arrived first | pending=1 visible=None
+[WFR] S3 applied=['post', 'reply'] | pending=0
+
+--- propagation ---
+[PUSH] S1 -> S2 updates=1 | [PULL] S3 <- S2 updates=1
+[SYNC] per-round updates=[2] | x=['v1', 'v1', 'v1', 'v1', 'v1']
+[DELETE] tombstone=S1#2 | S5 offline | per-round updates=[1, 2]
+[REJOIN] S5 before=v1, after=None | per-round updates=[1]
+[SYNC] identical tombstones=5/5
+
+--- quorum ---
+[QUORUM] R=1 W=5 | min(RW)=1 min(WW)=5 | valid=True
+[READ] replies=[('S5', 'v1')] | result=v1
+[OUTAGE] live=3/5 | read=OK write=UNAVAILABLE
+[OUTAGE] live=2/5 | read=OK write=UNAVAILABLE
+[OUTAGE] live=1/5 | read=OK write=UNAVAILABLE
+[QUORUM] R=3 W=3 | min(RW)=1 min(WW)=1 | valid=True
+[READ] replies=[('S5', None), ('S4', None), ('S3', 'v1')] | result=v1
+[OUTAGE] live=3/5 | read=OK write=OK
+[OUTAGE] live=2/5 | read=UNAVAILABLE write=UNAVAILABLE
+[OUTAGE] live=1/5 | read=UNAVAILABLE write=UNAVAILABLE
+[QUORUM] R=2 W=2 | min(RW)=0 min(WW)=0 | valid=False
+[COUNTEREXAMPLE] S1,S2=v2,v2 | S3,S4=v1,v1 (stale)

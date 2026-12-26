@@ -1,0 +1,21 @@
+test_componentwise_max_retains_information_from_both_sides (test_logical_clock_simulator.ClockTests.test_componentwise_max_retains_information_from_both_sides) ... ok
+test_conflict_uses_pre_merge_vector (test_logical_clock_simulator.ClockTests.test_conflict_uses_pre_merge_vector) ... ok
+test_lamport_tie_increments_once (test_logical_clock_simulator.ClockTests.test_lamport_tie_increments_once) ... ok
+test_local_lamport_larger (test_logical_clock_simulator.ClockTests.test_local_lamport_larger) ... ok
+test_remote_lamport_larger (test_logical_clock_simulator.ClockTests.test_remote_lamport_larger) ... ok
+test_send_piggybacks_frozen_stamp (test_logical_clock_simulator.ClockTests.test_send_piggybacks_frozen_stamp) ... ok
+test_zero_and_three_private_registers (test_logical_clock_simulator.ClockTests.test_zero_and_three_private_registers) ... ok
+test_cli_log_and_quiet_summary (test_logical_clock_simulator.IntegrationTests.test_cli_log_and_quiet_summary) ... ok
+test_demo_clocks_and_warning (test_logical_clock_simulator.IntegrationTests.test_demo_clocks_and_warning) ... ok
+test_random_schedules (test_logical_clock_simulator.IntegrationTests.test_random_schedules) ... ok
+test_stress_1000_steps_per_worker (test_logical_clock_simulator.IntegrationTests.test_stress_1000_steps_per_worker) ... ok
+test_zero_delay_startup_and_drain (test_logical_clock_simulator.IntegrationTests.test_zero_delay_startup_and_drain) ... ok
+test_dimensions_cannot_be_truncated (test_logical_clock_simulator.VectorTests.test_dimensions_cannot_be_truncated) ... ok
+test_equal_vectors_are_not_concurrent (test_logical_clock_simulator.VectorTests.test_equal_vectors_are_not_concurrent) ... ok
+test_slide_51_concurrent_both_ways (test_logical_clock_simulator.VectorTests.test_slide_51_concurrent_both_ways) ... ok
+test_slide_51_precedence (test_logical_clock_simulator.VectorTests.test_slide_51_precedence) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.775s
+
+OK

@@ -1,0 +1,2 @@
+# Python >= 3.10. CLI, socket servers, launcher and tests use standard library only.
+# Optional live monitor uses tkinter, shipped with standard Windows Python.

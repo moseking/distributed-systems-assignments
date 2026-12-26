@@ -1,0 +1,2042 @@
+{
+  "utc": "2026-12-15T10:04:54.025546+00:00",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "total": 68,
+  "pass": 68,
+  "fail": 0,
+  "tests": [
+    {
+      "id": "T01",
+      "objective": "Quorum configuration validation",
+      "input": "N=5 NR=3 NW=3",
+      "expected": "both overlap rules true",
+      "level": "unit",
+      "actual": {
+        "rules": {
+          "read_write_overlap": true,
+          "write_write_overlap": true,
+          "safe": true
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "objective": "Read-write overlap",
+      "input": "NR=3 NW=3 N=5",
+      "expected": "3+3=6>5 true",
+      "level": "unit",
+      "actual": {
+        "sum": 6,
+        "N": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "objective": "Invalid read-write overlap",
+      "input": "NR=2 NW=3 N=5",
+      "expected": "2+3<=5 rejected unless unsafe experiment",
+      "level": "unit",
+      "actual": {
+        "rejected": true,
+        "unsafe_rules": {
+          "read_write_overlap": false,
+          "write_write_overlap": true,
+          "safe": false
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "objective": "Write-write overlap",
+      "input": "NW=3 N=5",
+      "expected": "3>2.5 true",
+      "level": "unit",
+      "actual": {
+        "nw": 3,
+        "half": 2.5
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "objective": "Invalid write-write overlap",
+      "input": "NR=4 NW=2",
+      "expected": "RW true; WW false, rejected by default",
+      "level": "unit",
+      "actual": {
+        "rules": {
+          "read_write_overlap": true,
+          "write_write_overlap": false,
+          "safe": false
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "objective": "Write success",
+      "input": "five processes, NW=3",
+      "expected": "three actual ACKs; committed true",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "committed": true,
+          "outcome": "COMMITTED",
+          "record": {
+            "key": "test_06_write_f28e4f",
+            "value": "Bob",
+            "version_number": 1,
+            "is_tombstone": false,
+            "timestamp": 1797329071.195498,
+            "update_id": "3028244fa0fe4488a2258c5298ced0ff",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "failures": {},
+          "contacted": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "uncontacted": [
+            "S4",
+            "S5"
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "objective": "Write failure",
+      "input": "stop S3/S4/S5, NW=3",
+      "expected": "only two ACKs; not committed, INDETERMINATE",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "committed": false,
+          "outcome": "INDETERMINATE",
+          "record": {
+            "key": "test_07_write_failure_a77ea2",
+            "value": "Bob",
+            "version_number": 2,
+            "is_tombstone": false,
+            "timestamp": 1797329071.4886618,
+            "update_id": "bf21dea28b2449adb1d0faec50c1bd2e",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S1",
+            "S2"
+          ],
+          "failures": {
+            "S3": "timed out",
+            "S4": "timed out",
+            "S5": "timed out"
+          },
+          "contacted": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "uncontacted": []
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "objective": "Read quorum success",
+      "input": "write then read S4/S5/S1",
+      "expected": "three responses, choose Bob from newest",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "success": true,
+          "status": "FOUND",
+          "record": {
+            "key": "test_08_read_415946",
+            "value": "Bob",
+            "version_number": 3,
+            "is_tombstone": false,
+            "timestamp": 1797329073.6063797,
+            "update_id": "92f89f0b865f4f68980654d0e499b189",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "responses": {
+            "S4": null,
+            "S5": null,
+            "S1": {
+              "key": "test_08_read_415946",
+              "value": "Bob",
+              "version_number": 3,
+              "is_tombstone": false,
+              "timestamp": 1797329073.6063797,
+              "update_id": "92f89f0b865f4f68980654d0e499b189",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "PUT"
+            }
+          },
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "objective": "Read failure",
+      "input": "stop three nodes, NR=3",
+      "expected": "QUORUM_UNAVAILABLE, no arbitrary value returned",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "success": false,
+          "status": "QUORUM_UNAVAILABLE",
+          "responses": [
+            "S1",
+            "S2"
+          ],
+          "failures": {
+            "S3": "timed out",
+            "S4": "timed out",
+            "S5": "timed out"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "objective": "Highest version selection",
+      "input": "records v1/v4/v2",
+      "expected": "select v4 without using wall-clock timestamp",
+      "level": "unit",
+      "actual": {
+        "selected": {
+          "key": "x",
+          "value": "Bob",
+          "version_number": 4,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-x-4",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "objective": "Duplicate ACK prevention",
+      "input": "same S1 ACK twice and forged identity",
+      "expected": "only one unique valid vote",
+      "level": "unit",
+      "actual": {
+        "unique_acks": [
+          "S1"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "objective": "Replica timeout",
+      "input": "S1 responds after0.7s; timeout0.4s",
+      "expected": "S1 not counted; quorum succeeds via S2/S3/S4",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "committed": true,
+          "outcome": "COMMITTED",
+          "record": {
+            "key": "test_12_timeout_79806f",
+            "value": "Bob",
+            "version_number": 5,
+            "is_tombstone": false,
+            "timestamp": 1797329076.2854817,
+            "update_id": "f7a4051e2ae341f2b674ec1618c40372",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "failures": {
+            "S1": "timed out"
+          },
+          "contacted": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "uncontacted": [
+            "S5"
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "objective": "Replica unavailable",
+      "input": "stop S1",
+      "expected": "connection failure recorded; S2/S3/S4 provide quorum",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "committed": true,
+          "outcome": "COMMITTED",
+          "record": {
+            "key": "test_13_unavailable_454824",
+            "value": "Bob",
+            "version_number": 6,
+            "is_tombstone": false,
+            "timestamp": 1797329076.8511584,
+            "update_id": "1656e1fdbbb04a24810c88211a5a7f2a",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "failures": {
+            "S1": "timed out"
+          },
+          "contacted": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "uncontacted": [
+            "S5"
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "objective": "Version conflict detection",
+      "input": "two different values with same version",
+      "expected": "VersionConflict; no arbitrary selection",
+      "level": "unit",
+      "actual": {
+        "error": "VersionConflict"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "objective": "Random peer selection",
+      "input": "choose 100 peers for S1",
+      "expected": "all four other IDs reached with deterministic test seed",
+      "level": "unit",
+      "actual": {
+        "counts": {
+          "S1": 0,
+          "S2": 31,
+          "S3": 20,
+          "S4": 22,
+          "S5": 27
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "objective": "Never select self",
+      "input": "1000 draws and explicit gossip S1->S1",
+      "expected": "self absent; explicit self exchange rejected",
+      "level": "unit",
+      "actual": {
+        "draws": 1000,
+        "self_selected": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "objective": "Push synchronization over TCP",
+      "input": "S1 has x; S2 missing",
+      "expected": "S1 pushes x to S2",
+      "level": "integration",
+      "actual": {
+        "exchange": {
+          "peer": "S2",
+          "mode": "push",
+          "missing_push": [
+            "test_17_push_a282e0"
+          ],
+          "missing_pull": [
+            "test_06_write_f28e4f",
+            "test_07_write_failure_a77ea2",
+            "test_08_read_415946",
+            "test_09_read_failure_038268",
+            "test_12_timeout_79806f",
+            "test_13_unavailable_454824"
+          ],
+          "sent": 1,
+          "received": 0
+        },
+        "received": {
+          "key": "test_17_push_a282e0",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-test_17_push_a282e0-1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "objective": "Pull synchronization over TCP",
+      "input": "S2 has x; S1 missing",
+      "expected": "S1 pulls x from S2",
+      "level": "integration",
+      "actual": {
+        "exchange": {
+          "peer": "S2",
+          "mode": "pull",
+          "missing_push": [],
+          "missing_pull": [
+            "test_06_write_f28e4f",
+            "test_07_write_failure_a77ea2",
+            "test_08_read_415946",
+            "test_09_read_failure_038268",
+            "test_12_timeout_79806f",
+            "test_13_unavailable_454824",
+            "test_18_pull_6ac064"
+          ],
+          "sent": 0,
+          "received": 7
+        },
+        "received": {
+          "key": "test_18_pull_6ac064",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-test_18_pull_6ac064-1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T19",
+      "objective": "Bidirectional push-pull",
+      "input": "S1 has A, S2 has B",
+      "expected": "both keys available on both processes after one round",
+      "level": "integration",
+      "actual": {
+        "exchange": {
+          "peer": "S2",
+          "mode": "push-pull",
+          "missing_push": [
+            "test_19_push_pull_c1e407a"
+          ],
+          "missing_pull": [
+            "test_19_push_pull_c1e407b"
+          ],
+          "sent": 1,
+          "received": 1
+        },
+        "S1_B": {
+          "key": "test_19_push_pull_c1e407b",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-test_19_push_pull_c1e407b-1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "S2_A": {
+          "key": "test_19_push_pull_c1e407a",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-test_19_push_pull_c1e407a-1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T20",
+      "objective": "Missing metadata detection",
+      "input": "local x v2; remote y v1",
+      "expected": "push x, pull y",
+      "level": "unit",
+      "actual": {
+        "push": [
+          "x"
+        ],
+        "pull": [
+          "y"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "objective": "Missing payload transferred",
+      "input": "new key only at S3",
+      "expected": "metadata lists key; S4 receives matching update_id",
+      "level": "integration",
+      "actual": {
+        "exchange": {
+          "peer": "S4",
+          "mode": "push-pull",
+          "missing_push": [
+            "test_21_transfer_3e4b72"
+          ],
+          "missing_pull": [],
+          "sent": 1,
+          "received": 0
+        },
+        "received": {
+          "key": "test_21_transfer_3e4b72",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-test_21_transfer_3e4b72-1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T22",
+      "objective": "Periodic gossip default2s",
+      "input": "enable five per-process gossip threads; fresh S1 key",
+      "expected": "without manual gossip, five nodes receive key; rounds increment",
+      "level": "integration",
+      "actual": {
+        "interval": 2.0,
+        "elapsed": 3.442064400001982,
+        "stats": {
+          "S1": {
+            "rounds": 5,
+            "successes": 5,
+            "failures": 0,
+            "last_peer": "S2"
+          },
+          "S2": {
+            "rounds": 1,
+            "successes": 1,
+            "failures": 0,
+            "last_peer": "S1"
+          },
+          "S3": {
+            "rounds": 3,
+            "successes": 3,
+            "failures": 0,
+            "last_peer": "S1"
+          },
+          "S4": {
+            "rounds": 1,
+            "successes": 1,
+            "failures": 0,
+            "last_peer": "S1"
+          },
+          "S5": {
+            "rounds": 1,
+            "successes": 1,
+            "failures": 0,
+            "last_peer": "S1"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "objective": "Replica convergence",
+      "input": "write quorum, then gossip to stale S4/S5",
+      "expected": "five identical versions/values/update IDs",
+      "level": "integration",
+      "actual": {
+        "records": [
+          {
+            "key": "test_23_convergence_2a36a3",
+            "value": "Bob",
+            "version_number": 7,
+            "is_tombstone": false,
+            "timestamp": 1797329081.7812347,
+            "update_id": "493aab395718425986d11f821838814e",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          {
+            "key": "test_23_convergence_2a36a3",
+            "value": "Bob",
+            "version_number": 7,
+            "is_tombstone": false,
+            "timestamp": 1797329081.7812347,
+            "update_id": "493aab395718425986d11f821838814e",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          {
+            "key": "test_23_convergence_2a36a3",
+            "value": "Bob",
+            "version_number": 7,
+            "is_tombstone": false,
+            "timestamp": 1797329081.7812347,
+            "update_id": "493aab395718425986d11f821838814e",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          {
+            "key": "test_23_convergence_2a36a3",
+            "value": "Bob",
+            "version_number": 7,
+            "is_tombstone": false,
+            "timestamp": 1797329081.7812347,
+            "update_id": "493aab395718425986d11f821838814e",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          {
+            "key": "test_23_convergence_2a36a3",
+            "value": "Bob",
+            "version_number": 7,
+            "is_tombstone": false,
+            "timestamp": 1797329081.7812347,
+            "update_id": "493aab395718425986d11f821838814e",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "objective": "Replica recovery",
+      "input": "stop S5, write, restart empty S5, gossip",
+      "expected": "new PID; S5 recovers Bob via TCP",
+      "level": "integration",
+      "actual": {
+        "old_pid": 6064,
+        "new_pid": 25028,
+        "exchange": {
+          "peer": "S1",
+          "mode": "pull",
+          "missing_push": [],
+          "missing_pull": [
+            "test_06_write_f28e4f",
+            "test_07_write_failure_a77ea2",
+            "test_08_read_415946",
+            "test_09_read_failure_038268",
+            "test_12_timeout_79806f",
+            "test_13_unavailable_454824",
+            "test_17_push_a282e0",
+            "test_18_pull_6ac064",
+            "test_19_push_pull_c1e407a",
+            "test_19_push_pull_c1e407b",
+            "test_21_transfer_3e4b72",
+            "test_22_periodic_2ea898",
+            "test_23_convergence_2a36a3",
+            "test_24_recovery_ea6a33"
+          ],
+          "sent": 0,
+          "received": 14
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T25",
+      "objective": "Gossip network interruption",
+      "input": "stop S4, ask S1 to gossip to S4",
+      "expected": "RemoteError; failed round logged, S1 remains alive",
+      "level": "integration",
+      "actual": {
+        "error": "RemoteError",
+        "stats": {
+          "rounds": 8,
+          "successes": 7,
+          "failures": 1,
+          "last_peer": "S4"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T26",
+      "objective": "DELETE is an explicit record",
+      "input": "Bob v1 then tombstone v2",
+      "expected": "key retained as logically deleted with null value",
+      "level": "unit",
+      "actual": {
+        "record": {
+          "key": "x",
+          "value": null,
+          "version_number": 2,
+          "is_tombstone": true,
+          "timestamp": 100.0,
+          "update_id": "update-x-2",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T27",
+      "objective": "Tombstone is newer",
+      "input": "PUT v1 DELETE v2",
+      "expected": "2>1, newest returns tombstone",
+      "level": "unit",
+      "actual": {
+        "version": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T28",
+      "objective": "Tombstone propagation",
+      "input": "PUT then DELETE via coordinator; gossip S3->S4",
+      "expected": "S4 DELETED at delete version",
+      "level": "integration",
+      "actual": {
+        "record": {
+          "key": "test_28_delete_gossip_10161d",
+          "value": null,
+          "version_number": 10,
+          "is_tombstone": true,
+          "timestamp": 1797329083.417312,
+          "update_id": "d2192be7e6774f52a591bfebfc3066b1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T29",
+      "objective": "Old data cannot override tombstone",
+      "input": "DELETE v2 then delayed Bob v1",
+      "expected": "stale rejected, remains DELETE v2",
+      "level": "unit",
+      "actual": {
+        "application": "stale",
+        "record": {
+          "key": "x",
+          "value": null,
+          "version_number": 2,
+          "is_tombstone": true,
+          "timestamp": 100.0,
+          "update_id": "update-x-2",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "DELETE"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T30",
+      "objective": "Logical deletion persists",
+      "input": "tombstone applied twice",
+      "expected": "duplicate is idempotent; key still logically deleted",
+      "level": "unit",
+      "actual": {
+        "status": "duplicate",
+        "deleted": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T31",
+      "objective": "Retention expiration",
+      "input": "retention=10, maxdelay=4; ages9 then11",
+      "expected": "before retained; after compacted with fence",
+      "level": "unit",
+      "actual": {
+        "before": {
+          "compacted": false,
+          "reason": "retention not elapsed",
+          "age": 9.0
+        },
+        "after": {
+          "compacted": true,
+          "fence": {
+            "key": "x",
+            "version_number": 2,
+            "update_id": "update-x-2",
+            "origin_replica": "COORDINATOR"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T32",
+      "objective": "Safe cleanup requires ALL receipts and timing policy",
+      "input": "expired tombstone; missing S5 receipt or retention<=delay",
+      "expected": "both cleanup attempts refused",
+      "level": "unit",
+      "actual": {
+        "missing_member": {
+          "compacted": false,
+          "reason": "not all fixed members confirmed deletion"
+        },
+        "bad_bound": {
+          "compacted": false,
+          "reason": "retention must exceed configured sync-delay assumption"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T33",
+      "objective": "No resurrection after compacted deletion synchronizes",
+      "input": "compact DELETE v2; old Bob arrives; send fence to B",
+      "expected": "old rejected; both nodes deleted v2",
+      "level": "unit",
+      "actual": {
+        "S1": {
+          "replica_id": "S1",
+          "records": {
+            "x": {
+              "key": "x",
+              "value": null,
+              "version_number": 2,
+              "is_tombstone": true,
+              "timestamp": 0.0,
+              "update_id": "update-x-2",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "DELETE"
+            }
+          },
+          "body_count": 0,
+          "fences": {
+            "x": {
+              "key": "x",
+              "version_number": 2,
+              "update_id": "update-x-2",
+              "origin_replica": "COORDINATOR"
+            }
+          },
+          "gossip": {
+            "rounds": 0,
+            "successes": 0,
+            "failures": 0,
+            "last_peer": null
+          }
+        },
+        "S2": {
+          "replica_id": "S2",
+          "records": {
+            "x": {
+              "key": "x",
+              "value": null,
+              "version_number": 2,
+              "is_tombstone": true,
+              "timestamp": 0.0,
+              "update_id": "update-x-2",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "DELETE"
+            }
+          },
+          "body_count": 1,
+          "fences": {},
+          "gossip": {
+            "rounds": 0,
+            "successes": 0,
+            "failures": 0,
+            "last_peer": null
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T34",
+      "objective": "Five independent replica processes",
+      "input": "PING all S1..S5",
+      "expected": "five distinct non-parent PIDs and TCP endpoints",
+      "level": "integration",
+      "actual": {
+        "pids": {
+          "S1": 27980,
+          "S2": 25712,
+          "S3": 26604,
+          "S4": 10612,
+          "S5": 25028
+        },
+        "endpoints": {
+          "S1": [
+            "127.0.0.1",
+            63993
+          ],
+          "S2": [
+            "127.0.0.1",
+            63994
+          ],
+          "S3": [
+            "127.0.0.1",
+            63995
+          ],
+          "S4": [
+            "127.0.0.1",
+            63996
+          ],
+          "S5": [
+            "127.0.0.1",
+            63997
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T35",
+      "objective": "Client uses coordinator socket",
+      "input": "client RPC write",
+      "expected": "coordinator allocates version; replicas own acknowledged records",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "committed": true,
+          "outcome": "COMMITTED",
+          "record": {
+            "key": "test_35_client_c41388",
+            "value": "Bob",
+            "version_number": 11,
+            "is_tombstone": false,
+            "timestamp": 1797329083.7739012,
+            "update_id": "5b79d0b6fc5545ccacbb9edf48f866b9",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "failures": {},
+          "contacted": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "uncontacted": [
+            "S4",
+            "S5"
+          ]
+        },
+        "coordinator_pid": 6400
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T36",
+      "objective": "Quorum across selected independent replicas",
+      "input": "targets S1/S2/S5",
+      "expected": "ACK IDs match selected three processes",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "committed": true,
+          "outcome": "COMMITTED",
+          "record": {
+            "key": "test_36_targets_1ea9a2",
+            "value": "Bob",
+            "version_number": 12,
+            "is_tombstone": false,
+            "timestamp": 1797329083.9922569,
+            "update_id": "6f0a3e0601294f8a95fa11abb1ee9ca3",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S1",
+            "S2",
+            "S5"
+          ],
+          "failures": {},
+          "contacted": [
+            "S1",
+            "S2",
+            "S5"
+          ],
+          "uncontacted": [
+            "S3",
+            "S4"
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T37",
+      "objective": "Read quorum with mixed versions",
+      "input": "write Bob vA, write New vB; read includes stale S4/S5",
+      "expected": "highest vB chosen",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "success": true,
+          "status": "FOUND",
+          "record": {
+            "key": "test_37_read_latest_55f0ca",
+            "value": "New",
+            "version_number": 14,
+            "is_tombstone": false,
+            "timestamp": 1797329084.2535996,
+            "update_id": "f5bff51226b14f7eb195036818cf1475",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "responses": {
+            "S4": null,
+            "S5": null,
+            "S1": {
+              "key": "test_37_read_latest_55f0ca",
+              "value": "New",
+              "version_number": 14,
+              "is_tombstone": false,
+              "timestamp": 1797329084.2535996,
+              "update_id": "f5bff51226b14f7eb195036818cf1475",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "PUT"
+            }
+          },
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T38",
+      "objective": "Stale replica synchronization",
+      "input": "write only quorum, verify S4 missing, gossip",
+      "expected": "S4 receives latest; verified via independent read",
+      "level": "integration",
+      "actual": {
+        "before": null,
+        "after": {
+          "key": "test_38_stale_896960",
+          "value": "Bob",
+          "version_number": 15,
+          "is_tombstone": false,
+          "timestamp": 1797329084.3475654,
+          "update_id": "134e643c26d940c4b23b52af25da26b1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "exchange": {
+          "peer": "S4",
+          "mode": "push-pull",
+          "missing_push": [
+            "test_35_client_c41388",
+            "test_37_read_latest_55f0ca",
+            "test_38_stale_896960"
+          ],
+          "missing_pull": [],
+          "sent": 3,
+          "received": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T39",
+      "objective": "Gossip belongs to independent replica processes",
+      "input": "S1/S2 exchange missing key",
+      "expected": "different PIDs; sent payload present at peer",
+      "level": "integration",
+      "actual": {
+        "pids": [
+          27980,
+          25712
+        ],
+        "exchange": {
+          "peer": "S2",
+          "mode": "push-pull",
+          "missing_push": [
+            "test_39_process_gossip_a9d3a2"
+          ],
+          "missing_pull": [],
+          "sent": 1,
+          "received": 0
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T40",
+      "objective": "Delete propagates to all five",
+      "input": "write/delete at quorum then gossip to S4/S5",
+      "expected": "all five hold DELETE, no Bob",
+      "level": "integration",
+      "actual": {
+        "delete_version": 17,
+        "records": [
+          {
+            "key": "test_40_delete_all_dc344e",
+            "value": null,
+            "version_number": 17,
+            "is_tombstone": true,
+            "timestamp": 1797329084.5695076,
+            "update_id": "ecd3235319df42bcb0a7b91b8cd04722",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "DELETE"
+          },
+          {
+            "key": "test_40_delete_all_dc344e",
+            "value": null,
+            "version_number": 17,
+            "is_tombstone": true,
+            "timestamp": 1797329084.5695076,
+            "update_id": "ecd3235319df42bcb0a7b91b8cd04722",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "DELETE"
+          },
+          {
+            "key": "test_40_delete_all_dc344e",
+            "value": null,
+            "version_number": 17,
+            "is_tombstone": true,
+            "timestamp": 1797329084.5695076,
+            "update_id": "ecd3235319df42bcb0a7b91b8cd04722",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "DELETE"
+          },
+          {
+            "key": "test_40_delete_all_dc344e",
+            "value": null,
+            "version_number": 17,
+            "is_tombstone": true,
+            "timestamp": 1797329084.5695076,
+            "update_id": "ecd3235319df42bcb0a7b91b8cd04722",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "DELETE"
+          },
+          {
+            "key": "test_40_delete_all_dc344e",
+            "value": null,
+            "version_number": 17,
+            "is_tombstone": true,
+            "timestamp": 1797329084.5695076,
+            "update_id": "ecd3235319df42bcb0a7b91b8cd04722",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "DELETE"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T41",
+      "objective": "Read after DELETE",
+      "input": "write/delete, read quorum",
+      "expected": "status DELETED; tombstone retained in returned metadata",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "success": true,
+          "status": "DELETED",
+          "record": {
+            "key": "test_41_read_deleted_0aaa00",
+            "value": null,
+            "version_number": 19,
+            "is_tombstone": true,
+            "timestamp": 1797329084.8641746,
+            "update_id": "a2396c2840f84c34a0af035e416cfd78",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "DELETE"
+          },
+          "responses": {
+            "S1": {
+              "key": "test_41_read_deleted_0aaa00",
+              "value": null,
+              "version_number": 19,
+              "is_tombstone": true,
+              "timestamp": 1797329084.8641746,
+              "update_id": "a2396c2840f84c34a0af035e416cfd78",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "DELETE"
+            },
+            "S2": {
+              "key": "test_41_read_deleted_0aaa00",
+              "value": null,
+              "version_number": 19,
+              "is_tombstone": true,
+              "timestamp": 1797329084.8641746,
+              "update_id": "a2396c2840f84c34a0af035e416cfd78",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "DELETE"
+            },
+            "S3": {
+              "key": "test_41_read_deleted_0aaa00",
+              "value": null,
+              "version_number": 19,
+              "is_tombstone": true,
+              "timestamp": 1797329084.8641746,
+              "update_id": "a2396c2840f84c34a0af035e416cfd78",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "DELETE"
+            }
+          },
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T42",
+      "objective": "Full logical state convergence",
+      "input": "all accumulated test keys; two full push-pull sweeps",
+      "expected": "coordinator snapshots verify complete logical equality",
+      "level": "integration",
+      "actual": {
+        "converged": true,
+        "key_counts": {
+          "S1": 22,
+          "S2": 22,
+          "S3": 22,
+          "S4": 22,
+          "S5": 22
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T43",
+      "objective": "Unavailable nodes prevent quorum confirmation",
+      "input": "stop S3/S4/S5 then write/read",
+      "expected": "write false and read false",
+      "level": "integration",
+      "actual": {
+        "write": {
+          "committed": false,
+          "outcome": "INDETERMINATE",
+          "record": {
+            "key": "test_43_quorum_failure_da2f18",
+            "value": "Bob",
+            "version_number": 20,
+            "is_tombstone": false,
+            "timestamp": 1797329085.4908974,
+            "update_id": "7d2a61f7876f4227950079eda953ba92",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S1",
+            "S2"
+          ],
+          "failures": {
+            "S3": "timed out",
+            "S4": "timed out",
+            "S5": "timed out"
+          },
+          "contacted": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "uncontacted": []
+        },
+        "read": {
+          "success": false,
+          "status": "QUORUM_UNAVAILABLE",
+          "responses": [
+            "S1",
+            "S2"
+          ],
+          "failures": {
+            "S3": "timed out",
+            "S4": "timed out",
+            "S5": "timed out"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T44",
+      "objective": "Owned process shutdown and socket cleanup",
+      "input": "start separate six-process cluster, close it",
+      "expected": "all exit; all six listening ports can be bound again",
+      "level": "integration",
+      "actual": {
+        "all_exited": true,
+        "rebound_ports": [
+          64613,
+          64614,
+          64615,
+          64616,
+          64617,
+          64618
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T45",
+      "objective": "Version counter survives coordinator reconstruction",
+      "input": "allocate v1, reconstruct sequencer, allocate again",
+      "expected": "second version=2",
+      "level": "unit",
+      "actual": {
+        "versions": [
+          1,
+          2
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T46",
+      "objective": "Equal-version identical update is not a conflict",
+      "input": "same payload twice",
+      "expected": "one newest record returned",
+      "level": "unit",
+      "actual": {
+        "version": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T47",
+      "objective": "Tunable quorum extremes",
+      "input": "NR=1 NW=5 and NR=5 NW=3",
+      "expected": "both valid under equal votes",
+      "level": "unit",
+      "actual": {
+        "configurations": [
+          {
+            "read_write_overlap": true,
+            "write_write_overlap": true,
+            "safe": true
+          },
+          {
+            "read_write_overlap": true,
+            "write_write_overlap": true,
+            "safe": true
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T48",
+      "objective": "Digest same-version conflict",
+      "input": "same version, different fingerprints",
+      "expected": "VersionConflict before payload exchange",
+      "level": "unit",
+      "actual": {
+        "error": "VersionConflict"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T49",
+      "objective": "Explicit new PUT may recreate a deleted key",
+      "input": "DELETE v2 then PUT v3",
+      "expected": "v3 wins; old v1 still rejected",
+      "level": "unit",
+      "actual": {
+        "record": {
+          "key": "x",
+          "value": "new",
+          "version_number": 3,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-x-3",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T50",
+      "objective": "TCP fragmented frame reassembly",
+      "input": "JSON frame sent in 2-byte chunks",
+      "expected": "receive same UTF-8 object",
+      "level": "unit",
+      "actual": {
+        "received": {
+          "value": "Tiếng Việt",
+          "version": 1
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T51",
+      "objective": "Oversized frame rejection",
+      "input": "header announces MAX_FRAME+1 bytes",
+      "expected": "ProtocolError before reading payload",
+      "level": "unit",
+      "actual": {
+        "error": "ProtocolError",
+        "max_frame": 4194304
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T52",
+      "objective": "Truncated frame EOF",
+      "input": "header length20, body2 bytes then close",
+      "expected": "ProtocolError, no hanging receive",
+      "level": "unit",
+      "actual": {
+        "error": "ProtocolError"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T53",
+      "objective": "Malformed JSON rejected",
+      "input": "frame contains non-JSON text",
+      "expected": "ProtocolError",
+      "level": "unit",
+      "actual": {
+        "error": "ProtocolError"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T54",
+      "objective": "Real socket equal-version conflict rejected",
+      "input": "S1 key v1 Bob then v1 Alice",
+      "expected": "remote VersionConflict; Bob unchanged",
+      "level": "integration",
+      "actual": {
+        "error": "VersionConflict",
+        "record": {
+          "key": "test_54_conflict_87f5d5",
+          "value": "Bob",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "update-test_54_conflict_87f5d5-1",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T55",
+      "objective": "All-member safe cleanup through sockets",
+      "input": "delete, sync all, wait retention, cleanup",
+      "expected": "full tombstones compacted, fences remain; delayed old record rejected",
+      "level": "integration",
+      "actual": {
+        "cleanup": {
+          "safe": true,
+          "results": {
+            "S1": {
+              "compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S2": {
+              "compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S3": {
+              "compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S4": {
+              "compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S5": {
+              "compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            }
+          },
+          "acknowledgers": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "retry": {
+          "safe": true,
+          "results": {
+            "S1": {
+              "compacted": false,
+              "already_compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S2": {
+              "compacted": false,
+              "already_compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S3": {
+              "compacted": false,
+              "already_compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S4": {
+              "compacted": false,
+              "already_compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            },
+            "S5": {
+              "compacted": false,
+              "already_compacted": true,
+              "fence": {
+                "key": "test_55_safe_compaction_4186fc",
+                "version_number": 22,
+                "update_id": "192db80771384629b956e63f51254456",
+                "origin_replica": "COORDINATOR"
+              }
+            }
+          },
+          "acknowledgers": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "old_write_response": {
+          "replica_id": "S4",
+          "ack": false,
+          "update_id": "488aaa1a17e3461db0072c1495dbc64a",
+          "version_number": 21,
+          "fingerprint": "e8d498b5809f850aeb3567029e62b4f21fecdd2ea97816d16221de2431d70f6e",
+          "status": "stale"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T56",
+      "objective": "Cleanup refused while a member lacks delete",
+      "input": "DELETE at quorum; S4/S5 stale",
+      "expected": "safe=false; full tombstones retained",
+      "level": "integration",
+      "actual": {
+        "cleanup": {
+          "safe": false,
+          "reason": "not all fixed members confirmed this tombstone",
+          "acknowledgers": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T57",
+      "objective": "Two crashes still permit default quorum",
+      "input": "stop S4/S5, NR=NW=3",
+      "expected": "write/read succeed with remaining three",
+      "level": "integration",
+      "actual": {
+        "write": {
+          "committed": true,
+          "outcome": "COMMITTED",
+          "record": {
+            "key": "test_57_two_crashes_fbbc6d",
+            "value": "Bob",
+            "version_number": 25,
+            "is_tombstone": false,
+            "timestamp": 1797329092.3876543,
+            "update_id": "1eb92b49f36647fcb31f7004bd434f05",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "failures": {},
+          "contacted": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "uncontacted": [
+            "S4",
+            "S5"
+          ]
+        },
+        "read": {
+          "success": true,
+          "status": "FOUND",
+          "record": {
+            "key": "test_57_two_crashes_fbbc6d",
+            "value": "Bob",
+            "version_number": 25,
+            "is_tombstone": false,
+            "timestamp": 1797329092.3876543,
+            "update_id": "1eb92b49f36647fcb31f7004bd434f05",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "responses": {
+            "S1": {
+              "key": "test_57_two_crashes_fbbc6d",
+              "value": "Bob",
+              "version_number": 25,
+              "is_tombstone": false,
+              "timestamp": 1797329092.3876543,
+              "update_id": "1eb92b49f36647fcb31f7004bd434f05",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "PUT"
+            },
+            "S2": {
+              "key": "test_57_two_crashes_fbbc6d",
+              "value": "Bob",
+              "version_number": 25,
+              "is_tombstone": false,
+              "timestamp": 1797329092.3876543,
+              "update_id": "1eb92b49f36647fcb31f7004bd434f05",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "PUT"
+            },
+            "S3": {
+              "key": "test_57_two_crashes_fbbc6d",
+              "value": "Bob",
+              "version_number": 25,
+              "is_tombstone": false,
+              "timestamp": 1797329092.3876543,
+              "update_id": "1eb92b49f36647fcb31f7004bd434f05",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "PUT"
+            }
+          },
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T58",
+      "objective": "Nonexistent key quorum read",
+      "input": "new unique key with three valid missing responses",
+      "expected": "successful quorum, NOT_FOUND, no record",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "success": true,
+          "status": "NOT_FOUND",
+          "record": null,
+          "responses": {
+            "S1": null,
+            "S2": null,
+            "S3": null
+          },
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T59",
+      "objective": "Gossip rejects a real digest conflict",
+      "input": "S1 and S2 same key/version, different payload",
+      "expected": "VersionConflict surfaced; neither side silently overwritten",
+      "level": "integration",
+      "actual": {
+        "error": "VersionConflict",
+        "S1": {
+          "key": "test_59_digest_conflict_7ab248",
+          "value": "A",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "A",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        },
+        "S2": {
+          "key": "test_59_digest_conflict_7ab248",
+          "value": "B",
+          "version_number": 1,
+          "is_tombstone": false,
+          "timestamp": 100.0,
+          "update_id": "B",
+          "origin_replica": "COORDINATOR",
+          "operation_type": "PUT"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T60",
+      "objective": "Cleanup refuses conflicted receipt metadata",
+      "input": "same version DELETE on S1..S4 but PUT on S5",
+      "expected": "cleanup safe=false with conflict, full tombstone remains",
+      "level": "integration",
+      "actual": {
+        "cleanup": {
+          "safe": false,
+          "reason": "Conflicting content at version 100",
+          "acknowledgers": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T61",
+      "objective": "Check all vote thresholds by enumeration",
+      "input": "All 25 NR,NW pairs",
+      "expected": "Actual minimum intersections agree with both Gifford rules",
+      "level": "unit",
+      "actual": {
+        "pairs": 25,
+        "accepted": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T62",
+      "objective": "Reject unusable cluster parameters",
+      "input": "Fractional and boolean votes, non-finite timers",
+      "expected": "Reject invalid values even in experimental mode",
+      "level": "unit",
+      "actual": {
+        "rejected": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T63",
+      "objective": "Discard vote for a different key",
+      "input": "S1 returns y when reading x",
+      "expected": "Choose x from the next three voters and exclude S1",
+      "level": "unit",
+      "actual": {
+        "votes": [
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "failures": {
+          "S1": "Vote for the wrong key"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T64",
+      "objective": "Invalid target list cannot partially write",
+      "input": "Targets S1,S9 or S1,S2,S3,S4,S9",
+      "expected": "Remote ValueError and no new record on any replica",
+      "level": "integration",
+      "actual": {
+        "rejected_routes": 2,
+        "visible_records": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T65",
+      "objective": "Read the latest tombstone with NR=2 and NW=4",
+      "input": "S5 retains old Bob, S1 has DELETE",
+      "expected": "Four ACKs for each update, DELETED from the two-node read",
+      "level": "integration",
+      "actual": {
+        "write_acks": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "delete_acks": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "read": {
+          "success": true,
+          "status": "DELETED",
+          "record": {
+            "key": "user",
+            "value": null,
+            "version_number": 4,
+            "is_tombstone": true,
+            "timestamp": 1797329068.6651382,
+            "update_id": "77a90325626d4c19b977a37662aad0dc",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "DELETE"
+          },
+          "responses": {
+            "S5": {
+              "key": "user",
+              "value": "Bob",
+              "version_number": 3,
+              "is_tombstone": false,
+              "timestamp": 1797329068.5324776,
+              "update_id": "6a3269a3978043f7bedd020ca8f31467",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "PUT"
+            },
+            "S1": {
+              "key": "user",
+              "value": null,
+              "version_number": 4,
+              "is_tombstone": true,
+              "timestamp": 1797329068.6651382,
+              "update_id": "77a90325626d4c19b977a37662aad0dc",
+              "origin_replica": "COORDINATOR",
+              "operation_type": "DELETE"
+            }
+          },
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T66",
+      "objective": "Repeated destinations do not add votes",
+      "input": "S1,S1,S2,S3 for write and S1,S1 for read",
+      "expected": "Three different ACKs and one distinct read reply, both below quorum",
+      "level": "integration",
+      "actual": {
+        "write": {
+          "committed": false,
+          "outcome": "INDETERMINATE",
+          "record": {
+            "key": "dupe",
+            "value": "v",
+            "version_number": 1,
+            "is_tombstone": false,
+            "timestamp": 1797329068.4019616,
+            "update_id": "3859aaad53864df985d5961a76c3ea0f",
+            "origin_replica": "COORDINATOR",
+            "operation_type": "PUT"
+          },
+          "acks": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "failures": {},
+          "contacted": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "uncontacted": [
+            "S4",
+            "S5"
+          ]
+        },
+        "read": {
+          "success": false,
+          "status": "QUORUM_UNAVAILABLE",
+          "responses": [
+            "S1"
+          ],
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T67",
+      "objective": "Live data is not a tombstone",
+      "input": "All five replicas hold the same live PUT",
+      "expected": "Cleanup refused, value retained",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "safe": false,
+          "reason": "not all fixed members confirmed this tombstone",
+          "acknowledgers": [],
+          "failures": {}
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T68",
+      "objective": "Early cleanup cannot claim success",
+      "input": "All replicas have the delete, retention still active",
+      "expected": "All five reject compaction, logical state remains deleted",
+      "level": "integration",
+      "actual": {
+        "result": {
+          "safe": false,
+          "results": {
+            "S1": {
+              "compacted": false,
+              "reason": "retention not elapsed",
+              "age": 0.09214659999997821
+            },
+            "S2": {
+              "compacted": false,
+              "reason": "retention not elapsed",
+              "age": 0.09217730000091251
+            },
+            "S3": {
+              "compacted": false,
+              "reason": "retention not elapsed",
+              "age": 0.1065699000027962
+            },
+            "S4": {
+              "compacted": false,
+              "reason": "retention not elapsed",
+              "age": 0.0937709999998333
+            },
+            "S5": {
+              "compacted": false,
+              "reason": "retention not elapsed",
+              "age": 0.1055052000010619
+            }
+          },
+          "acknowledgers": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ]
+        }
+      },
+      "status": "PASS"
+    }
+  ]
+}

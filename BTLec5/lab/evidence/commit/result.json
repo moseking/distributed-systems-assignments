@@ -1,0 +1,33 @@
+{
+  "case": "commit",
+  "tx": "101",
+  "decision": "GLOBAL_COMMIT",
+  "acks": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "participants": {
+    "P1": {
+      "states": {
+        "101": "GLOBAL_COMMIT"
+      },
+      "value": 1,
+      "node": "P1"
+    },
+    "P2": {
+      "states": {
+        "101": "GLOBAL_COMMIT"
+      },
+      "value": 1,
+      "node": "P2"
+    },
+    "P3": {
+      "states": {
+        "101": "GLOBAL_COMMIT"
+      },
+      "value": 1,
+      "node": "P3"
+    }
+  }
+}

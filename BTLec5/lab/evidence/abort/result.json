@@ -1,0 +1,33 @@
+{
+  "case": "abort",
+  "tx": "101",
+  "decision": "GLOBAL_ABORT",
+  "acks": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "participants": {
+    "P1": {
+      "states": {
+        "101": "GLOBAL_ABORT"
+      },
+      "value": 0,
+      "node": "P1"
+    },
+    "P2": {
+      "states": {
+        "101": "GLOBAL_ABORT"
+      },
+      "value": 0,
+      "node": "P2"
+    },
+    "P3": {
+      "states": {
+        "101": "GLOBAL_ABORT"
+      },
+      "value": 0,
+      "node": "P3"
+    }
+  }
+}

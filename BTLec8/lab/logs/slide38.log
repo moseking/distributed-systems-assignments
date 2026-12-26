@@ -1,0 +1,15 @@
+[SYSTEM] slide38: replica PIDs {'S1': 24548, 'S2': 26888, 'S3': 28388, 'S4': 6444, 'S5': 28532}, NR=3, NW=3, periodic=False
+[CLIENT] Write user1=Bob v1, ACKs=['S1', 'S2', 'S3'], COMMITTED
+[SYSTEM] S4 and S5 still missing user1 (v0)
+[READ] ['S4', 'S5', 'S1'] versions [0, 0, 1] -> Bob
+[GOSSIP] S3 <-> S4, push-pull: {'peer': 'S4', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}
+[GOSSIP] S3 <-> S5, push-pull: {'peer': 'S5', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}
+[SYSTEM] 5/5 replicas now agree on v1
+[DELETE] Tombstone v2, ACKs=['S1', 'S2', 'S3']
+[READ] S4 and S5 have Bob v1, S1 has a tombstone v2 -> DELETED
+[GOSSIP] S3 <-> S4, push-pull: {'peer': 'S4', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}
+[GOSSIP] S3 <-> S5, push-pull: {'peer': 'S5', 'mode': 'push-pull', 'missing_push': ['user1'], 'missing_pull': [], 'sent': 1, 'received': 0}
+[SYSTEM] 5/5 replicas now agree on v2
+[TOMBSTONE] Delayed Bob v1 on S5 rejected as stale, read -> DELETED
+[FAILURE] S3-S5 stopped. Write: INDETERMINATE (2/3 ACKs). Read: QUORUM_UNAVAILABLE
+[SYSTEM] All five replica processes and the coordinator exited normally
