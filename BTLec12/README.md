@@ -1,6 +1,6 @@
 # Lecture 12 – Distributed File Systems
 
-Bài tập lý thuyết nằm trong Lecture12_Giai_Bai_Tap.docx. Phần thực hành **Distributed File System (NFS / HDFS Protocol) Simulator** nằm trong Lab12 và được mô tả trong Lecture12_Lab_Report.docx.
+Bài tập lý thuyết nằm trong Lect12_BTLyThuyet.docx. Phần thực hành **Distributed File System (NFS / HDFS Protocol) Simulator** nằm trong Lab12 và được mô tả trong Lect12_ThuyetMinhLab.docx.
 
 - [Hướng dẫn cài đặt, chạy và kiểm thử](Lab12/README.md)
 - [Log demo kết hợp](Lab12/logs/demo.log), [ảnh minh chứng](Lab12/screenshots/) và [kho replica đã kiểm tra](Lab12/storage/demo-verified/)

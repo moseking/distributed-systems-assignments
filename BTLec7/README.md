@@ -1,6 +1,6 @@
 # INT1405 · Lecture 07 · Client-Centric Consistency Session Proxy Simulator
 
-[Bài giải 4 câu ở slide 35–36](Lecture07_Giai_Bai_Tap_Ly_Thuyet.docx) · [Thuyết minh Lab theo slide 37–38](reports/Lecture07_Thuyet_Minh_Lab.docx) · [Kết quả kiểm thử](lab/logs/TEST_RESULTS.md)
+[Bài giải 4 câu ở slide 35–36](Lect7_BTLyThuyet.docx) · [Thuyết minh Lab theo slide 37–38](Lect7_ThuyetMinhLab.docx) · [Kết quả kiểm thử](lab/logs/TEST_RESULTS.md)
 
 Khi người dùng vừa đổi tên thành Alice ở S1 rồi đọc từ S2, S2 vẫn chưa có lần ghi này. Chương trình cho thấy proxy tạm giữ yêu cầu, lấy đúng bản ghi bị thiếu và kiểm tra lại hai điều kiện của phiên trước khi trả lời. Các bản sao có dữ liệu và đồng hồ riêng.
 
@@ -47,7 +47,7 @@ Bản ghi đi kèm được tạo trên Python 3.14.3, với độ trễ cấu h
 | Correct session vector tracking & validation logic | 40% | T01–T06, T28, T30–T32, T35–T36 và T42 kiểm tra vector, quan hệ nhân quả, hai phiên độc lập và lịch sử sau khi thao tác thất bại. |
 | Monotonic Reads & Read-Your-Writes enforcement | 30% | T07–T11, T17–T21, T41 và T43 kiểm tra cả khi một hoặc hai điều kiện bị vi phạm. Xem các kịch bản ryw, mr và sessions. |
 | Stale replica write-set fetching & recovery | 20% | T12–T16, T22–T27, T39–T40, T43–T44 kiểm tra lấy đúng phần thiếu, thứ tự phụ thuộc, ngắt kết nối, thử lại, nguồn thay thế và xác minh sau khôi phục. |
-| Code documentation & design report | 10% | [Kịch bản](lab/simulation/scenarios.py), [mã kiểm thử](lab/tests/test_consistency.py), hướng dẫn này và [thuyết minh](reports/Lecture07_Thuyet_Minh_Lab.docx). |
+| Code documentation & design report | 10% | [Kịch bản](lab/simulation/scenarios.py), [mã kiểm thử](lab/tests/test_consistency.py), hướng dẫn này và [thuyết minh](Lect7_ThuyetMinhLab.docx). |
 
 [Nhật ký chi tiết](lab/logs/test_results.json) ghi nhận **45/45 kiểm thử đạt**. T40 dùng hạt giống 7 với 60 lần ghi đan xen đồng bộ. T44 mô phỏng hàm đồng bộ trả về khi chưa áp dụng bản ghi để kiểm tra proxy có chặn kết quả cũ hay không.
 

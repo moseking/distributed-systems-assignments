@@ -1,6 +1,6 @@
 # Lecture 01 · Architecting Latency Hiding
 
-**Mục tiêu.** Dùng một biểu mẫu đăng ký để đo chi phí chờ máy chủ thông báo lỗi và số lượt gửi tránh được khi JavaScript kiểm tra trước. [Bài lý thuyết](Lecture01_Giai_Bai_Tap_Ly_Thuyet.docx) trả lời bốn câu ôn tập. [Báo cáo Lab](reports/Lecture01_Lab_Report.docx) trình bày cách triển khai và kết quả đo.
+**Mục tiêu.** Dùng một biểu mẫu đăng ký để đo chi phí chờ máy chủ thông báo lỗi và số lượt gửi tránh được khi JavaScript kiểm tra trước. [Bài lý thuyết](Lect1_BTLyThuyet.docx) trả lời bốn câu ôn tập. [Thuyết minh Lab](Lect1_ThuyetMinhLab.docx) và [báo cáo đo hiệu năng](reports/Lecture01_Lab_Report.docx) trình bày cách triển khai và kết quả đo.
 
 ## Chạy trên Windows PowerShell
 
@@ -84,7 +84,7 @@ Trong bộ thử này, giảm 60/75 POST (80%) do bốn tình huống sai trên 
 
 | Vị trí | Nội dung |
 |---|---|
-| `Lecture01_Giai_Bai_Tap_Ly_Thuyet.docx` | Bốn câu hỏi, ví dụ, kết luận và bảng ôn tập |
+| `Lect1_BTLyThuyet.docx` | Bốn câu hỏi, ví dụ, kết luận và bảng ôn tập |
 | `reports/Lecture01_Lab_Report.docx` | Báo cáo, sơ đồ, ảnh, số đo và tám giả định sai |
 | `lab/backend/server.py`, `lab/frontend/` | Flask và giao diện HTML, CSS, JavaScript |
 | `lab/browser.py`, `lab/tests/` | Bộ dữ liệu, trình duyệt, máy chủ tạm và 17 kiểm thử |

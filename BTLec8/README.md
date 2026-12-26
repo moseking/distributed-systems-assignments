@@ -1,6 +1,6 @@
 # INT1405 · Lecture 08 · Distributed Gossip Protocol & Quorum Key-Value Store Simulator
 
-[Bài giải 6 câu ở slide 33–35](Lecture08_Giai_Bai_Tap_Ly_Thuyet.docx) · [Thuyết minh theo slide 36–38](reports/Lecture08_Thuyet_Minh_Lab.docx) · [Kết quả kiểm thử](lab/logs/TEST_RESULTS.md)
+[Bài giải 6 câu ở slide 33–35](Lect8_BTLyThuyet.docx) · [Thuyết minh theo slide 36–38](Lect8_ThuyetMinhLab.docx) · [Kết quả kiểm thử](lab/logs/TEST_RESULTS.md)
 
 Sau khi ghi tên Bob, S1–S3 đã xác nhận nhưng S4 và S5 vẫn chưa nhận bản ghi. Vì sao đọc ở S4, S5 và S1 vẫn trả về Bob? Bộ điều phối lấy đủ ba phiếu rồi chọn phiên bản cao nhất. Cùng nguyên tắc này giúp trả về DELETED khi hai nút vẫn còn Bob v1 và nút còn lại đã có dấu xóa v2.
 
@@ -73,7 +73,7 @@ try {
 | Gifford Quorum Voting Implementation | 35% | T01–T14 kiểm tra quy tắc, ACK, chọn phiên bản, lỗi mạng. T61 duyệt 25 cặp ngưỡng với 12 cặp hợp lệ. T64–T66 kiểm tra đích sai, cấu hình (2, 4) và phiếu lặp. |
 | Anti-Entropy Sync Logic | 30% | T15–T25 kiểm tra chọn đối tác, từng chiều truyền, đồng bộ tự động và khôi phục nút. T34 kiểm tra PID. T39 và T42 kiểm tra trao đổi và hội tụ. |
 | Tombstone Handling | 25% | T26–T33, T40–T41 và T55–T56 kiểm tra lan truyền, đọc sau xóa và chống khôi phục dữ liệu cũ. T60, T67–T68 từ chối dọn khi dữ liệu xung đột, chưa xóa hoặc chưa đủ thời gian lưu. |
-| Documentation | 10% | Hướng dẫn này, [thuyết minh](reports/Lecture08_Thuyet_Minh_Lab.docx), [mã demo](lab/demo.py) và [bộ kiểm thử](lab/tests). |
+| Documentation | 10% | Hướng dẫn này, [thuyết minh](Lect8_ThuyetMinhLab.docx), [mã demo](lab/demo.py) và [bộ kiểm thử](lab/tests). |
 
 ## Giới hạn
 

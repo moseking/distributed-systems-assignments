@@ -63,7 +63,7 @@ Mỗi lần gửi tới một đích được tính là một thông điệp, k�
 | Election Protocol Logic | 40% | Các nhánh ELECTION, OK và COORDINATOR trong [bully_lab.py](lab/bully_lab.py). Đổi nút khởi xướng vẫn bầu P4. Dừng tiếp P4 thì P3 thắng. |
 | Automated Failure Detection | 30% | Kiểm tra cụm ổn định, quá hạn heartbeat, heartbeat quay lại và luồng P5 đã kết thúc. |
 | Execution Trace Output | 20% | [trace_bully.log](lab/trace_bully.log) có chuỗi bầu chọn và xác nhận cuối. Kiểm thử CLI đối chiếu toàn bộ console với log. |
-| Design Report | 10% | [Thuyết minh thiết kế hai trang](reports/Lecture04_Thuyet_Minh_Lab.docx) trình bày kiến trúc, bộ định thời và kết quả thực tế. |
+| Design Report | 10% | [Thuyết minh thiết kế hai trang](Lect4_ThuyetMinhLab.docx) trình bày kiến trúc, bộ định thời và kết quả thực tế. |
 
 [Nhật ký kiểm thử](lab/tests.log) ghi nhận 10 kiểm thử đơn vị và 5 kiểm thử tích hợp đều đạt trên Python 3.14.3. [Mã kiểm thử](lab/test_bully_lab.py) dùng thời gian giả lập cho từng chuyển trạng thái và luồng cùng socket thật cho các kiểm thử tích hợp.
 

@@ -2,7 +2,7 @@
 
 Đây là Lab minh họa theo bốn mục tiêu học tập ở slide 02. Bản PDF Lecture 06 gồm 47 trang. Mục lục dự kiến có Lab nhưng slide 39–40 trình bày cache, Cassandra và Bigtable, sau đó là tài liệu đọc thêm. Bản này không có đề thực hành, bộ câu hỏi cuối chương hoặc bảng trọng số riêng. Số slide bên dưới là số in trên tiêu đề mỗi slide.
 
-[Bài giải lý thuyết](Lecture06_Giai_Bai_Tap_Ly_Thuyet.docx) phân tích sáu nhóm ví dụ có sẵn. [Thuyết minh Lab](reports/Lecture06_Thuyet_Minh_Lab.docx) mô tả thiết kế mô phỏng, lệnh chạy, kết quả và giới hạn.
+[Bài giải lý thuyết](Lect6_BTLyThuyet.docx) phân tích sáu nhóm ví dụ có sẵn. [Thuyết minh Lab](Lect6_ThuyetMinhLab.docx) mô tả thiết kế mô phỏng, lệnh chạy, kết quả và giới hạn.
 
 ## Chạy bằng PowerShell
 

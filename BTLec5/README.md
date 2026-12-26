@@ -57,6 +57,6 @@ Khi COORD khởi động lại, giao dịch có `START_2PC` nhưng chưa có quy
 | 2PC Protocol & State Machines | 40% | Hai pha, ba phiếu, nhánh commit/abort, trạng thái READY và ACK ở cả ba nút. |
 | Stable Storage Write-Ahead Logging | 30% | [WAL của COORD](lab/evidence/abort/COORD.jsonl), [WAL của P3](lab/evidence/abort/P3.jsonl) và kiểm thử đồng bộ trước khi trả lời. |
 | Failure Injection & Log Recovery Test | 20% | Hai thời điểm dừng khác nhau của COORD và lần khởi động lại P2 ở READY trong các ca recovery và blocking. |
-| Design Report & Documentation | 10% | [Thuyết minh thiết kế Lab](reports/Lecture05_Thuyet_Minh_Lab.docx), lệnh chạy và nhật ký thực tế. |
+| Design Report & Documentation | 10% | [Thuyết minh thiết kế Lab](Lect5_ThuyetMinhLab.docx), lệnh chạy và nhật ký thực tế. |
 
 **Phạm vi.** Lab mô phỏng một bộ đếm tại mỗi nút trên cùng một máy. Thử nghiệm dừng và khởi động lại tiến trình, giữ nguyên WAL. Chưa kiểm tra mất điện vật lý, hỏng ổ đĩa, phân hoạch mạng thật hoặc tích hợp cơ sở dữ liệu XA. Tính chất chặn của 2PC vẫn tồn tại nếu không có nguồn cung cấp quyết định.
